@@ -10,6 +10,7 @@ import { FILMS, getMood, MOODS } from "@/lib/films";
 import { SITE_NAME } from "@/lib/site";
 import kitten from "@/assets/kitten.webp";
 import sequinStar from "@/assets/sequin-star.webp";
+import handset from "@/assets/handset.webp";
 
 // Stage 1 stand-ins; drops and picks come from the database later.
 const DROP_THEME = "things that happen after dark";
@@ -21,6 +22,15 @@ export default function Home() {
   return (
     <>
       <section className="paper-rose relative px-4 pt-4 pb-5 text-center lg:pb-12">
+        {/* Hangs from the underside of the bar above; the extra cord is clipped by this box. */}
+        <div className="pointer-events-none absolute inset-x-0 top-[42px] bottom-0 overflow-hidden">
+          <Image
+            src={handset}
+            alt=""
+            sizes="(min-width: 1024px) 120px, 64px"
+            className="absolute right-0 bottom-20 h-auto w-16 drop-shadow-[0_8px_12px_rgb(67_32_46/0.45)] sm:right-6 sm:w-24 lg:right-6 lg:bottom-16 lg:w-[110px] xl:right-12 xl:w-[120px]"
+          />
+        </div>
         <div className="relative mx-auto max-w-5xl">
           <p className="flex justify-between gap-2 border border-paper/70 px-3 py-1 text-xs">
             <span>@{SITE_NAME.toLowerCase()}</span>
