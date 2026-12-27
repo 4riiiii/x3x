@@ -1,7 +1,7 @@
 import data from "../data/films.json";
 
 export const MOODS = [
-  { slug: "dinners-ready", name: "Dinner's Ready", pitch: "Done before your plate is. 10 to 15 minutes.", note: "pull up a chair", minutes: [10, 15] },
+  { slug: "dinners-ready", name: "While You Eat", pitch: "Done before your plate is. 10 to 15 minutes.", note: "pull up a chair", minutes: [10, 15] },
   { slug: "cant-sleep", name: "Can't Sleep", pitch: "For the hours when the ceiling gets boring.", note: "still up?", minutes: [1, 19] },
   { slug: "need-a-cry", name: "Need A Cry", pitch: "Side effects may include crying.", note: "let it out", minutes: [1, 19] },
   { slug: "freak-me-out", name: "Freak Me Out", pitch: "Lights off at your own risk.", note: "don't look behind you", minutes: [1, 19] },

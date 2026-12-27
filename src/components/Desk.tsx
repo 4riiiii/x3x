@@ -1,15 +1,15 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import computer from "@/assets/computer.webp";
 import type { Video } from "@/lib/video";
 
-export type DeskItem = { slug: string; name: string; note: string; video: Video | null };
+export type DeskItem = { slug: string; name: string; note: string; video: Video | null; picture?: StaticImageData };
 
 /** Where each waiting video floats on wide screens. On small ones they sit in a row underneath. */
-const SPOTS = ["lg:left-0 lg:top-6", "lg:left-10 lg:top-60", "lg:right-8 lg:top-0", "lg:right-0 lg:top-44", "lg:right-14 lg:top-[22rem]"];
+const SPOTS = ["lg:left-0 lg:top-6", "lg:left-6 lg:top-[19rem]", "lg:right-8 lg:top-0", "lg:right-0 lg:top-[15rem]", "lg:right-6 lg:top-[31rem]"];
 const SWIPE = 40;
 
 export function Desk({ items }: { items: DeskItem[] }) {
@@ -135,10 +135,24 @@ export function Desk({ items }: { items: DeskItem[] }) {
               data-name={m.name}
               data-note={m.note}
               style={{ animationDelay: `${i * -1.1}s` }}
-              className="bob flex aspect-[4/3] w-28 cursor-pointer flex-col items-center justify-center gap-1 rounded-sm border border-paper/40 bg-[#070606] p-2 text-center text-paper shadow-[0_12px_24px_-8px_rgb(0_0_0/0.7)] aria-pressed:opacity-35 lg:w-36"
+              className={
+                m.picture
+                  ? // A photo card stays bright, with its name right under the picture.
+                    "bob flex w-36 cursor-pointer flex-col items-center rounded-sm bg-paper p-1.5 pb-1 text-center text-ink shadow-[0_12px_24px_-8px_rgb(0_0_0/0.7)] aria-pressed:outline-2 aria-pressed:outline-offset-4 aria-pressed:outline-blush lg:w-44"
+                  : "bob flex aspect-[4/3] w-28 cursor-pointer flex-col items-center justify-center gap-1 rounded-sm border border-paper/40 bg-[#070606] p-2 text-center text-paper shadow-[0_12px_24px_-8px_rgb(0_0_0/0.7)] aria-pressed:opacity-35 lg:w-36"
+              }
             >
-              <span aria-hidden="true" className="text-xs">▶</span>
-              <span className="font-serif text-base leading-tight lg:text-lg">{m.name}</span>
+              {m.picture ? (
+                <>
+                  <Image src={m.picture} alt="" sizes="176px" draggable={false} className="block h-auto w-full" />
+                  <span className="mt-1 font-hand text-2xl leading-7">{m.name.toLowerCase()}</span>
+                </>
+              ) : (
+                <>
+                  <span aria-hidden="true" className="text-xs">▶</span>
+                  <span className="font-serif text-base leading-tight lg:text-lg">{m.name}</span>
+                </>
+              )}
             </button>
           </li>
         ))}

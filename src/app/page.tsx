@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { Poster } from "@/components/art";
 import { Barcode, Star, Tape } from "@/components/bits";
@@ -9,17 +9,23 @@ import { SurpriseMe } from "@/components/SurpriseMe";
 import { Desk } from "@/components/Desk";
 import moodVideos from "@/data/mood-videos.json";
 import { parseVideo } from "@/lib/video";
-import { FILMS, getMood, MOODS } from "@/lib/films";
+import { FILMS, getMood, MOODS, type MoodSlug } from "@/lib/films";
 import { SITE_NAME } from "@/lib/site";
 import kitten from "@/assets/kitten.webp";
 import sequinStar from "@/assets/sequin-star.webp";
 import handset from "@/assets/handset.webp";
+import dinner from "@/assets/dinner.webp";
+import horror from "@/assets/horror.webp";
+import cry from "@/assets/cry.webp";
 
 // Stage 1 stand-ins; drops and picks come from the database later.
 const DROP_THEME = "things that happen after dark";
 const DROP = [2, 4, 6, 7, 9].map((i) => FILMS[i]);
 const PICKS = [4, 0, 9, 6, 2, 8, 5, 1, 7, 3].map((i) => FILMS[i]);
 const TILTS = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2", "-rotate-1"];
+
+/** Moods whose floating card is a photo instead of a plain black one. */
+const PICTURES: Partial<Record<MoodSlug, StaticImageData>> = { "dinners-ready": dinner, "need-a-cry": cry, "freak-me-out": horror };
 
 export default function Home() {
   return (
@@ -76,7 +82,7 @@ export default function Home() {
               <span className="display block text-6xl sm:text-8xl">Feeling</span>
             </h2>
             <div aria-hidden="true" className="mt-4 h-px bg-paper/60" />
-            <Desk items={MOODS.map((m) => ({ slug: m.slug, name: m.name, note: m.note, video: parseVideo(moodVideos[m.slug]) }))} />
+            <Desk items={MOODS.map((m) => ({ slug: m.slug, name: m.name, note: m.note, video: parseVideo(moodVideos[m.slug]), picture: PICTURES[m.slug] }))} />
           </div>
         </section>
 
