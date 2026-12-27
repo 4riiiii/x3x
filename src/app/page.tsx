@@ -8,6 +8,7 @@ import { SurpriseMe } from "@/components/SurpriseMe";
 import { FILMS, getMood, MOODS } from "@/lib/films";
 import { SITE_NAME } from "@/lib/site";
 import leopard from "@/assets/leopard.webp";
+import crocStar from "@/assets/croc-star.webp";
 
 // Stage 1 stand-ins; drops and picks come from the database later.
 const DROP_THEME = "things that happen after dark";
@@ -37,6 +38,12 @@ export default function Home() {
             <SurpriseMe slugs={FILMS.map((f) => f.slug)} />
           </div>
         </div>
+        <Image
+          src={crocStar}
+          alt=""
+          sizes="(min-width: 1280px) 210px, (min-width: 1024px) 170px, 80px"
+          className="pointer-events-none absolute bottom-28 right-2 h-auto w-20 rotate-12 drop-shadow-[0_8px_10px_rgb(67_32_46/0.5)] lg:bottom-20 lg:right-8 lg:w-[170px] xl:right-24 xl:w-[210px]"
+        />
         {/* Sits on the torn edge: below the button on small screens, in the left margin on wide ones. */}
         <Image
           src={leopard}
