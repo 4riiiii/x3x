@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-royal: #1b2be0;
+  --color-acid: #f4f01e;
+  --color-tomato: #f0421c;
+  --color-hotpink: #ff4fa3;
+  --color-bluesky: #4fa8f5;
+  --color-cream: #fff6dc;
+  --color-ink: #000000;
+}
+
+@theme inline {
+  --font-sans: var(--f-archivo), system-ui, sans-serif;
+  --font-shout: var(--f-bowlby), Impact, sans-serif;
+  --font-techno: var(--f-michroma), sans-serif;
+  --font-script: var(--f-yellowtail), cursive;
+  --font-vhs: var(--f-vt323), monospace;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-royal); color: var(--color-ink); overflow-x: clip; }
+section[id] { scroll-margin-top: 1rem; }
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--color-acid);
+}
+
+/* Section backgrounds. Scanlines and grain are part of the background image,
+   so they can never sit on top of text or video. */
+@layer components {
+  .bg-royal, .bg-tomato, .bg-hotpink, .bg-bluesky, .bg-acid, .bg-cream, .bg-sky-clouds {
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E");
+    --scan: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.06) 0 1px, transparent 1px 4px);
+    background-image: var(--scan), var(--grain);
+  }
+  .bg-sky-clouds {
+    background-color: var(--color-bluesky);
+    background-image: var(--scan), var(--grain),
+      radial-gradient(60px 26px at 18% 22%, #fff 96%, transparent),
+      radial-gradient(44px 34px at 26% 18%, #fff 96%, transparent),
+      radial-gradient(56px 24px at 34% 23%, #fff 96%, transparent),
+      radial-gradient(70px 28px at 76% 68%, #fff 96%, transparent),
+      radial-gradient(48px 38px at 84% 63%, #fff 96%, transparent),
+      radial-gradient(60px 26px at 93% 69%, #fff 96%, transparent);
+  }
+}
+
+.checker {
+  height: 24px;
+  background: repeating-conic-gradient(var(--color-ink) 0 25%, var(--color-cream) 0 50%) 0 0 / 24px 24px;
+}
+.sticker { border: 3px solid var(--color-ink); box-shadow: 5px 5px 0 var(--color-ink); }
+.outline-title { paint-order: stroke fill; -webkit-text-stroke: 8px var(--color-ink); text-shadow: 6px 6px 0 var(--color-ink); }
+.burst {
+  clip-path: polygon(50% 0, 59% 15%, 75% 7%, 77% 24%, 95% 25%, 86% 40%, 100% 50%, 86% 60%, 95% 75%, 77% 76%, 75% 93%, 59% 85%, 50% 100%, 41% 85%, 25% 93%, 23% 76%, 5% 75%, 14% 60%, 0 50%, 14% 40%, 5% 25%, 23% 24%, 25% 7%, 41% 15%);
+}
+.price-tag { clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%); }
+.torn { display: block; width: 100%; height: 22px; }
+
+@keyframes wobble { 0%, 100% { rotate: 0deg; } 25% { rotate: -9deg; } 75% { rotate: 9deg; } }
+@keyframes slap { from { scale: 1.6; opacity: 0; } 70% { scale: 0.94; opacity: 1; } to { scale: 1; } }
+@keyframes ticker { to { translate: -50% 0; } }
+.wobble:hover, .group:hover .wobble, .group:focus-visible .wobble { animation: wobble 0.45s ease-in-out 2; }
+.slap { animation: slap 0.3s ease-out both; }
+.ticker-track { animation: ticker 40s linear infinite; }
+.ticker-paused .ticker-track { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

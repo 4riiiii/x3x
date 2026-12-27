@@ -1,0 +1,12 @@
+[
+  { "id": "p01", "slug": "placeholder-01", "title": "Placeholder 01: Gravy Emergency", "runtimeMinutes": 11, "mood": "dinners-ready", "blurb": "Stand-in blurb: a family dinner, one jug, not enough gravy.", "youtubeId": "", "isPlaceholder": true },
+  { "id": "p02", "slug": "placeholder-02", "title": "Placeholder 02: Table For Nine", "runtimeMinutes": 14, "mood": "dinners-ready", "blurb": "Stand-in blurb: the booking was for two. Grandma had other ideas.", "youtubeId": "", "isPlaceholder": true },
+  { "id": "p03", "slug": "placeholder-03", "title": "Placeholder 03: The 3AM Laundrette", "runtimeMinutes": 9, "mood": "cant-sleep", "blurb": "Stand-in blurb: two strangers, one dryer, no small talk. At first.", "youtubeId": "", "isPlaceholder": true },
+  { "id": "p04", "slug": "placeholder-04", "title": "Placeholder 04: Night Bus to Nowhere", "runtimeMinutes": 17, "mood": "cant-sleep", "blurb": "Stand-in blurb: the last bus keeps going after the last stop.", "youtubeId": "", "isPlaceholder": true },
+  { "id": "p05", "slug": "placeholder-05", "title": "Placeholder 05: Voicemail From Dad", "runtimeMinutes": 8, "mood": "need-a-cry", "blurb": "Stand-in blurb: one saved message and a phone with 2% left.", "youtubeId": "", "isPlaceholder": true },
+  { "id": "p06", "slug": "placeholder-06", "title": "Placeholder 06: The Lighthouse Keeper's Cat", "runtimeMinutes": 13, "mood": "need-a-cry", "blurb": "Stand-in blurb: a small cat waits by a very big lamp.", "youtubeId": "", "isPlaceholder": true },
+  { "id": "p07", "slug": "placeholder-07", "title": "Placeholder 07: Do Not Rewind", "runtimeMinutes": 12, "mood": "freak-me-out", "blurb": "Stand-in blurb: the rental tape has your kitchen on it.", "youtubeId": "", "isPlaceholder": true },
+  { "id": "p08", "slug": "placeholder-08", "title": "Placeholder 08: Someone Upstairs", "runtimeMinutes": 6, "mood": "freak-me-out", "blurb": "Stand-in blurb: you live in a bungalow.", "youtubeId": "", "isPlaceholder": true },
+  { "id": "p09", "slug": "placeholder-09", "title": "Placeholder 09: Employee of the Month", "runtimeMinutes": 7, "mood": "make-me-laugh", "blurb": "Stand-in sketch: the only employee loses the vote.", "youtubeId": "", "isPlaceholder": true },
+  { "id": "p10", "slug": "placeholder-10", "title": "Placeholder 10: Goose With A Lanyard", "runtimeMinutes": 4, "mood": "make-me-laugh", "blurb": "Stand-in sketch: nobody wants to ask to see the badge.", "youtubeId": "", "isPlaceholder": true }
+]
