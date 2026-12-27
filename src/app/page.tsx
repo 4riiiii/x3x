@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Poster, Scene } from "@/components/art";
-import { Barcode, Clip, Star, Tape, Torn } from "@/components/bits";
+import { Barcode, Clip, Star, Tape } from "@/components/bits";
 import { Countdown } from "@/components/Countdown";
 import { CutOutNote } from "@/components/CutOutNote";
 import { FilmCard } from "@/components/FilmCard";
@@ -48,83 +48,82 @@ export default function Home() {
         />
       </section>
 
-      <Torn color="paper-rose text-paper" />
-      <section id="moods" aria-labelledby="moods-h" className="paper-cream px-4 py-10">
-        <div className="mx-auto max-w-6xl">
-          <h2 id="moods-h">
-            <span className="label text-xl">pick a</span>
-            <span className="display block text-6xl sm:text-8xl">Feeling</span>
-          </h2>
-          <div aria-hidden="true" className="mt-4 h-px bg-ink/50" />
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-5">
-            {MOODS.map((m, i) => (
-              <li key={m.slug} className={i === 4 ? "col-span-2 mx-auto w-1/2 lg:col-span-1 lg:w-auto" : ""}>
-                <Link href={`/moods/${m.slug}`} className={`group print lift relative block h-full p-2 pb-3 text-center ${TILTS[i]}`}>
-                  <Clip className="-top-5 left-1/2 -translate-x-1/2" />
-                  <Scene mood={m.slug} tone={i} className="aspect-[3/4] w-full" />
-                  <span className="mt-2 block font-serif text-xl leading-tight group-hover:underline">{m.name}</span>
-                  <span className="block font-hand text-xl leading-6 text-rose">{m.note}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <Torn color="bg-paper text-blush" />
-      <section id="drop" aria-labelledby="drop-h" className="paper-blush px-4 py-10">
-        <div className="mx-auto max-w-6xl">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <p className="font-hand text-3xl">fresh every friday, 7pm dublin</p>
-              <h2 id="drop-h">
-                <span className="label text-xl">this week&apos;s</span>
-                <span className="display block text-7xl sm:text-9xl">Drop</span>
-              </h2>
-              <p className="mt-2 font-serif text-xl italic">{DROP_THEME}</p>
-            </div>
-            <div>
-              <p className="mb-2 text-sm font-bold">next drop lands in</p>
-              <Countdown />
-            </div>
+      <div className="zebra space-y-4 p-4 sm:space-y-8 sm:p-8 lg:p-12">
+        <section id="moods" aria-labelledby="moods-h" className="panel px-4 py-10">
+          <div className="mx-auto max-w-6xl">
+            <h2 id="moods-h">
+              <span className="label text-xl">pick a</span>
+              <span className="display block text-6xl sm:text-8xl">Feeling</span>
+            </h2>
+            <div aria-hidden="true" className="mt-4 h-px bg-paper/60" />
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-5">
+              {MOODS.map((m, i) => (
+                <li key={m.slug} className={i === 4 ? "col-span-2 mx-auto w-1/2 lg:col-span-1 lg:w-auto" : ""}>
+                  <Link href={`/moods/${m.slug}`} className={`group print lift relative block h-full p-2 pb-3 text-center ${TILTS[i]}`}>
+                    <Clip className="-top-5 left-1/2 -translate-x-1/2" />
+                    <Scene mood={m.slug} tone={i} className="aspect-[3/4] w-full" />
+                    <span className="mt-2 block font-serif text-xl leading-tight group-hover:underline">{m.name}</span>
+                    <span className="block font-hand text-xl leading-6 text-rose">{m.note}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-5">
-            {DROP.map((f, i) => (
-              <li key={f.id} className={i === 4 ? "col-span-2 mx-auto w-1/2 lg:col-span-1 lg:w-auto" : ""}>
-                <FilmCard film={f} tilt={TILTS[(i + 1) % 5]} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+        </section>
 
-      <Torn color="bg-blush text-paper" />
-      <section id="leaderboard" aria-labelledby="board-h" className="paper-cream px-4 py-10">
-        <div className="relative mx-auto max-w-3xl">
-          <Tape className="-top-2 right-4 rotate-6" />
-          <Star pattern="zebra" className="absolute right-2 top-8 size-14 rotate-12 sm:size-20" />
-          <h2 id="board-h">
-            <span className="label text-xl">our picks</span>
-            <span className="display block text-5xl sm:text-7xl">This week</span>
-          </h2>
-          <p className="mt-3 max-w-lg text-sm">Hand-picked by us. Not a popularity chart: the viewer top 10 appears once enough films have been watched here.</p>
-          <ol className="mt-6 border-t border-ink">
-            {PICKS.map((f, i) => (
-              <li key={f.id} className="border-b border-ink/40">
-                <Link href={`/films/${f.slug}`} className="group flex min-h-20 items-center gap-3 py-2">
-                  <span className="w-10 shrink-0 text-center font-serif text-3xl italic text-rose">{i + 1}</span>
-                  <Poster film={f} className="aspect-[4/3] w-20 shrink-0" />
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-serif text-lg leading-tight group-hover:underline">{f.title}</span>
-                    <span className="block text-xs">{getMood(f.mood)?.name.toLowerCase()} · {f.runtimeMinutes} min</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-6 text-center"><Barcode code="picks" /></div>
-        </div>
-      </section>
+        <section id="drop" aria-labelledby="drop-h" className="panel px-4 py-10">
+          <div className="mx-auto max-w-6xl">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <p className="font-hand text-3xl">fresh every friday, 7pm dublin</p>
+                <h2 id="drop-h">
+                  <span className="label text-xl">this week&apos;s</span>
+                  <span className="display block text-7xl sm:text-9xl">Drop</span>
+                </h2>
+                <p className="mt-2 font-serif text-xl italic">{DROP_THEME}</p>
+              </div>
+              <div>
+                <p className="mb-2 text-sm font-bold">next drop lands in</p>
+                <Countdown />
+              </div>
+            </div>
+            <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-5">
+              {DROP.map((f, i) => (
+                <li key={f.id} className={i === 4 ? "col-span-2 mx-auto w-1/2 lg:col-span-1 lg:w-auto" : ""}>
+                  <FilmCard film={f} tilt={TILTS[(i + 1) % 5]} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="leaderboard" aria-labelledby="board-h" className="panel px-4 py-10">
+          <div className="relative mx-auto max-w-3xl">
+            <Tape className="-top-2 right-4 rotate-6" />
+            <Star pattern="zebra" className="absolute right-2 top-8 size-14 rotate-12 sm:size-20" />
+            <h2 id="board-h">
+              <span className="label text-xl">our picks</span>
+              <span className="display block text-5xl sm:text-7xl">This week</span>
+            </h2>
+            <p className="mt-3 max-w-lg text-sm">Hand-picked by us. Not a popularity chart: the viewer top 10 appears once enough films have been watched here.</p>
+            <ol className="mt-6 border-t border-paper">
+              {PICKS.map((f, i) => (
+                <li key={f.id} className="border-b border-paper/40">
+                  <Link href={`/films/${f.slug}`} className="group flex min-h-20 items-center gap-3 py-2">
+                    <span className="w-10 shrink-0 text-center font-serif text-3xl italic text-blush">{i + 1}</span>
+                    <Poster film={f} className="aspect-[4/3] w-20 shrink-0" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-serif text-lg leading-tight group-hover:underline">{f.title}</span>
+                      <span className="block text-xs">{getMood(f.mood)?.name.toLowerCase()} · {f.runtimeMinutes} min</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-6 text-center"><Barcode code="picks" /></div>
+          </div>
+        </section>
+      </div>
     </>
   );
 }

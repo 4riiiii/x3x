@@ -48,6 +48,11 @@ section[id] { scroll-margin-top: 1rem; }
   .paper-cream { background-color: var(--color-paper); }
 }
 
+/* Zebra frame holding embossed burgundy panels. */
+.zebra { background: #15110f url("../assets/zebra.webp") repeat; background-size: 180px auto; }
+.panel { background: #3f0b0d url("../assets/burgundy.webp") repeat; background-size: 700px auto; color: var(--color-paper); box-shadow: 0 10px 30px rgb(0 0 0 / 0.55); }
+.panel .label { background: var(--color-paper); color: var(--color-ink); }
+
 .print { background: #fffdfb; color: var(--color-ink); box-shadow: 0 1px 2px rgb(23 18 21 / 0.25), 0 10px 24px -10px rgb(23 18 21 / 0.45); }
 .label { text-shadow: none; display: inline-block; background: var(--color-ink); color: #fff; padding: 0 0.5rem; font-weight: 800; text-transform: lowercase; letter-spacing: -0.01em; }
 .display { font-family: var(--font-serif); font-weight: 400; font-optical-sizing: auto; text-transform: uppercase; line-height: 0.95; }
