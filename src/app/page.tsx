@@ -8,7 +8,7 @@ import { FilmCard } from "@/components/FilmCard";
 import { SurpriseMe } from "@/components/SurpriseMe";
 import { FILMS, getMood, MOODS } from "@/lib/films";
 import { SITE_NAME } from "@/lib/site";
-import leopard from "@/assets/leopard.webp";
+import kitten from "@/assets/kitten.webp";
 
 // Stage 1 stand-ins; drops and picks come from the database later.
 const DROP_THEME = "things that happen after dark";
@@ -19,7 +19,7 @@ const TILTS = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2", "-rotate-1"];
 export default function Home() {
   return (
     <>
-      <section className="paper-rose relative px-4 pt-4 text-center lg:pb-12">
+      <section className="paper-rose relative px-4 pt-4 pb-5 text-center lg:pb-12">
         <div className="relative mx-auto max-w-5xl">
           <p className="flex justify-between gap-2 border border-paper/70 px-3 py-1 text-xs">
             <span>@{SITE_NAME.toLowerCase()}</span>
@@ -38,13 +38,13 @@ export default function Home() {
             <SurpriseMe slugs={FILMS.map((f) => f.slug)} />
           </div>
         </div>
-        {/* Sits on the torn edge: below the button on small screens, in the left margin on wide ones. */}
+        {/* Sits on the gel: below the button on small screens, in the left margin on wide ones. */}
         <Image
-          src={leopard}
-          alt="A roaring leopard"
+          src={kitten}
+          alt="A pink halftone kitten with its head tilted"
           preload
-          sizes="(min-width: 1280px) 300px, (min-width: 1024px) 230px, 240px"
-          className="pointer-events-none mx-auto mt-6 block h-auto w-60 drop-shadow-[0_8px_14px_rgb(67_32_46/0.45)] lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:w-[230px] xl:left-6 xl:w-[300px]"
+          sizes="(min-width: 1280px) 240px, (min-width: 1024px) 190px, 180px"
+          className="pointer-events-none mx-auto mt-6 block h-auto w-44 drop-shadow-[0_8px_14px_rgb(67_32_46/0.45)] lg:absolute lg:bottom-5 lg:left-4 lg:m-0 lg:w-[190px] xl:left-9 xl:w-[235px]"
         />
       </section>
       <div aria-hidden="true" className="gel" />
