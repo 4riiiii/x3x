@@ -78,6 +78,9 @@ body:has(.has-video) .ticker { position: static; }
 @keyframes ticker { to { translate: -50% 0; } }
 .lift { transition: rotate 0.25s, translate 0.25s; }
 .lift:hover, .lift:focus-visible { rotate: 0deg; translate: 0 -4px; }
+.bob { animation: bob 5.5s ease-in-out infinite; }
+.bob:hover, .bob:focus-visible { animation-play-state: paused; }
+@keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
 .settle { animation: settle 0.25s ease-out both; }
 .ticker-track { animation: ticker 55s linear infinite; }
 .ticker-paused .ticker-track { animation-play-state: paused; }

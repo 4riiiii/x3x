@@ -6,7 +6,7 @@ import { Countdown } from "@/components/Countdown";
 import { CutOutNote } from "@/components/CutOutNote";
 import { FilmCard } from "@/components/FilmCard";
 import { SurpriseMe } from "@/components/SurpriseMe";
-import { Polaroid, type Frame } from "@/components/Polaroid";
+import { Desk } from "@/components/Desk";
 import moodVideos from "@/data/mood-videos.json";
 import { parseVideo } from "@/lib/video";
 import { FILMS, getMood, MOODS } from "@/lib/films";
@@ -20,8 +20,6 @@ const DROP_THEME = "things that happen after dark";
 const DROP = [2, 4, 6, 7, 9].map((i) => FILMS[i]);
 const PICKS = [4, 0, 9, 6, 2, 8, 5, 1, 7, 3].map((i) => FILMS[i]);
 const TILTS = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2", "-rotate-1"];
-
-const FRAMES: Frame[] = ["star", "heart", "bow", "star", "heart"];
 
 export default function Home() {
   return (
@@ -78,23 +76,7 @@ export default function Home() {
               <span className="display block text-6xl sm:text-8xl">Feeling</span>
             </h2>
             <div aria-hidden="true" className="mt-4 h-px bg-paper/60" />
-            <ul className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-10">
-              {MOODS.map((m, i) => {
-                const video = parseVideo(moodVideos[m.slug]);
-                return (
-                  // Wide enough that the picture area stays over YouTube's 200px minimum. Only empty frames are tilted.
-                  <li key={m.slug} className="w-[17rem] max-w-full text-center">
-                    <div className={video ? "" : TILTS[i]}>
-                      <Polaroid frame={FRAMES[i]} video={video} title={`${m.name} video`} />
-                    </div>
-                    <Link href={`/moods/${m.slug}`} className="group mt-3 block min-h-11">
-                      <span className="block font-serif text-3xl leading-tight group-hover:underline">{m.name}</span>
-                      <span className="block font-hand text-2xl leading-7 text-blush">{m.note}</span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+            <Desk items={MOODS.map((m) => ({ slug: m.slug, name: m.name, note: m.note, video: parseVideo(moodVideos[m.slug]) }))} />
           </div>
         </section>
 

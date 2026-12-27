@@ -23,6 +23,6 @@ npm run dev
 3. Sign-in, stickers, reviews, lists and profiles.
 4. Following, friends feed, leaderboard, moderation, privacy tools, deploy.
 
-## Videos in the mood polaroids
+## Videos on the computer
 
-In `src/data/mood-videos.json`, paste a YouTube link next to a mood, or put your own `.mp4` in `public/videos/` and write `/videos/name.mp4`. An empty value leaves the frame black.
+In `src/data/mood-videos.json`, paste a YouTube link next to a mood, or put your own `.mp4` in `public/videos/` and write `/videos/name.mp4`. An empty value leaves the screen saying there's no video yet.
