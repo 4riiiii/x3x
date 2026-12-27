@@ -19,36 +19,38 @@ const TILTS = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2", "-rotate-1"];
 export default function Home() {
   return (
     <>
-      <section className="paper-rose relative px-4 pt-4 text-center lg:pb-12">
-        <div className="relative mx-auto max-w-5xl">
-          <p className="flex justify-between gap-2 border border-paper/70 px-3 py-1 text-xs">
-            <span>@{SITE_NAME.toLowerCase()}</span>
-            <span>short films &amp; sketches</span>
-            <span>free to watch</span>
-          </p>
-          <h1 className="mt-10">
-            <span className="label text-2xl sm:text-4xl">what are you in the</span>
-            <span className="display mt-2 block text-[clamp(5rem,27vw,15rem)]">Mood</span>
-            <span className="display block text-[clamp(2.5rem,11vw,6rem)] italic">for?</span>
-          </h1>
-          <Star className="absolute left-0 top-24 size-12 -rotate-12 sm:left-16 sm:size-24" />
-          <Star pattern="leopard" className="absolute right-0 top-64 size-12 rotate-12 sm:right-12 sm:top-40 sm:size-24" />
-          <CutOutNote />
-          <div className="mt-8">
-            <SurpriseMe slugs={FILMS.map((f) => f.slug)} />
+      <div className="melt">
+        <section className="paper-rose relative px-4 pt-4 text-center lg:pb-40">
+          <div className="relative mx-auto max-w-5xl">
+            <p className="flex justify-between gap-2 border border-paper/70 px-3 py-1 text-xs">
+              <span>@{SITE_NAME.toLowerCase()}</span>
+              <span>short films &amp; sketches</span>
+              <span>free to watch</span>
+            </p>
+            <h1 className="mt-10">
+              <span className="label text-2xl sm:text-4xl">what are you in the</span>
+              <span className="display mt-2 block text-[clamp(5rem,27vw,15rem)]">Mood</span>
+              <span className="display block text-[clamp(2.5rem,11vw,6rem)] italic">for?</span>
+            </h1>
+            <Star className="absolute left-0 top-24 size-12 -rotate-12 sm:left-16 sm:size-24" />
+            <Star pattern="leopard" className="absolute right-0 top-64 size-12 rotate-12 sm:right-12 sm:top-40 sm:size-24" />
+            <CutOutNote />
+            <div className="mt-8">
+              <SurpriseMe slugs={FILMS.map((f) => f.slug)} />
+            </div>
           </div>
-        </div>
-        {/* Sits on the torn edge: below the button on small screens, in the left margin on wide ones. */}
-        <Image
-          src={leopard}
-          alt="A roaring leopard"
-          preload
-          sizes="(min-width: 1280px) 300px, (min-width: 1024px) 230px, 240px"
-          className="pointer-events-none mx-auto mt-6 block h-auto w-60 drop-shadow-[0_8px_14px_rgb(67_32_46/0.45)] lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:w-[230px] xl:left-6 xl:w-[300px]"
-        />
-      </section>
+          {/* Sits on the torn edge: below the button on small screens, in the left margin on wide ones. */}
+          <Image
+            src={leopard}
+            alt="A roaring leopard"
+            preload
+            sizes="(min-width: 1280px) 300px, (min-width: 1024px) 230px, 240px"
+            className="pointer-events-none mx-auto mt-6 block h-auto w-60 drop-shadow-[0_8px_14px_rgb(67_32_46/0.45)] lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:w-[230px] xl:left-6 xl:w-[300px]"
+          />
+        </section>
+      </div>
 
-      <div className="zebra space-y-4 p-4 sm:space-y-8 sm:p-8 lg:p-12">
+      <div className="zebra under-melt space-y-4 p-4 sm:space-y-8 sm:p-8 lg:p-12">
         <section id="moods" aria-labelledby="moods-h" className="panel px-4 py-10">
           <div className="mx-auto max-w-6xl">
             <h2 id="moods-h">

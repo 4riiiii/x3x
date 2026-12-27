@@ -53,6 +53,18 @@ section[id] { scroll-margin-top: 1rem; }
 .panel { background: #3f0b0d url("../assets/burgundy.webp") repeat; background-size: 700px auto; color: var(--color-paper); box-shadow: 0 10px 30px rgb(0 0 0 / 0.55); }
 .panel .label { background: var(--color-paper); color: var(--color-ink); }
 
+/* The hero melts into whatever follows it: its bottom edge is cut into drips and laid over the next section. */
+.melt { position: relative; z-index: 10; margin-bottom: -112px; filter: drop-shadow(0 5px 6px rgb(0 0 0 / 0.45)); pointer-events: none; }
+.melt > * {
+  --drips: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 130' preserveAspectRatio='none'%3E%3Cpath d='M0 0H600V22Q588 34 575 22C561 22 557.1 36 557.1 48L557.1 75.2C557.1 83.0 561 81.7 561 86.9C561 99.0 535 99.0 535 86.9C535 81.7 538.9 83.0 538.9 75.2L538.9 48C538.9 36 535 22 521 22Q506 34 492 22C478 22 475.6 36 475.6 48L475.6 39.2C475.6 44.0 478 43.2 478 46.4C478 53.8 462 53.8 462 46.4C462 43.2 464.4 44.0 464.4 39.2L464.4 48C464.4 36 462 22 448 22Q436 34 423 22C409 22 403.9 36 403.9 48L403.9 90.8C403.9 101.0 409 99.3 409 106.1C409 121.9 375 121.9 375 106.1C375 99.3 380.1 101.0 380.1 90.8L380.1 48C380.1 36 375 22 361 22Q341 34 321 22C307 22 304.9 36 304.9 48L304.9 32.8C304.9 37.0 307 36.3 307 39.1C307 45.6 293 45.6 293 39.1C293 36.3 295.1 37.0 295.1 32.8L295.1 48C295.1 36 293 22 279 22Q266 34 252 22C238 22 234.4 36 234.4 48L234.4 62.8C234.4 70.0 238 68.8 238 73.6C238 84.8 214 84.8 214 73.6C214 68.8 217.6 70.0 217.6 62.8L217.6 48C217.6 36 214 22 200 22Q183 34 166 22C152 22 146.0 36 146.0 48L146.0 72.0C146.0 84.0 152 82.0 152 90.0C152 108.6 112 108.6 112 90.0C112 82.0 118.0 84.0 118.0 72.0L118.0 48C118.0 36 112 22 98 22Q86 34 75 22C61 22 58.3 36 58.3 48L58.3 47.6C58.3 53.0 61 52.1 61 55.7C61 64.1 43 64.1 43 55.7C43 52.1 45.7 53.0 45.7 47.6L45.7 48C45.7 36 43 22 29 22Q14 34 0 22Z'/%3E%3Ccircle cx='392' cy='125' r='4.5'/%3E%3C/svg%3E");
+  pointer-events: auto;
+  mask-image: var(--drips), linear-gradient(#000, #000);
+  mask-position: left bottom, left top;
+  mask-size: 600px 130px, 100% calc(100% - 129px);
+  mask-repeat: repeat-x, no-repeat;
+}
+.under-melt { padding-top: 128px !important; }
+
 .print { background: #fffdfb; color: var(--color-ink); box-shadow: 0 1px 2px rgb(23 18 21 / 0.25), 0 10px 24px -10px rgb(23 18 21 / 0.45); }
 .label { text-shadow: none; display: inline-block; background: var(--color-ink); color: #fff; padding: 0 0.5rem; font-weight: 800; text-transform: lowercase; letter-spacing: -0.01em; }
 .display { font-family: var(--font-serif); font-weight: 400; font-optical-sizing: auto; text-transform: uppercase; line-height: 0.95; }
