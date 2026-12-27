@@ -6,14 +6,14 @@ import { Countdown } from "@/components/Countdown";
 import { CutOutNote } from "@/components/CutOutNote";
 import { FilmCard } from "@/components/FilmCard";
 import { SurpriseMe } from "@/components/SurpriseMe";
+import { Polaroid, type Frame } from "@/components/Polaroid";
+import moodVideos from "@/data/mood-videos.json";
+import { parseVideo } from "@/lib/video";
 import { FILMS, getMood, MOODS } from "@/lib/films";
 import { SITE_NAME } from "@/lib/site";
 import kitten from "@/assets/kitten.webp";
 import sequinStar from "@/assets/sequin-star.webp";
 import handset from "@/assets/handset.webp";
-import bow from "@/assets/marks/bow.webp";
-import heart from "@/assets/marks/heart.webp";
-import star from "@/assets/marks/star.webp";
 
 // Stage 1 stand-ins; drops and picks come from the database later.
 const DROP_THEME = "things that happen after dark";
@@ -21,11 +21,7 @@ const DROP = [2, 4, 6, 7, 9].map((i) => FILMS[i]);
 const PICKS = [4, 0, 9, 6, 2, 8, 5, 1, 7, 3].map((i) => FILMS[i]);
 const TILTS = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2", "-rotate-1"];
 
-// What's drawn on the bottom edge of each mood's polaroid.
-const STAR = { src: star, place: "right-[7%] bottom-[4%] w-[17%]" };
-const HEART = { src: heart, place: "right-[7%] bottom-[4%] w-[17%]" };
-const BOW = { src: bow, place: "left-1/2 bottom-[2.5%] w-[36%] -translate-x-1/2" };
-const MARKS = [STAR, HEART, BOW, STAR, HEART];
+const FRAMES: Frame[] = ["star", "heart", "bow", "star", "heart"];
 
 export default function Home() {
   return (
@@ -82,18 +78,22 @@ export default function Home() {
               <span className="display block text-6xl sm:text-8xl">Feeling</span>
             </h2>
             <div aria-hidden="true" className="mt-4 h-px bg-paper/60" />
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-5">
-              {MOODS.map((m, i) => (
-                <li key={m.slug} className={i === 4 ? "col-span-2 mx-auto w-1/2 lg:col-span-1 lg:w-full" : ""}>
-                  <Link href={`/moods/${m.slug}`} className={`group polaroid lift relative block ${TILTS[i]}`}>
-                    <span className="polaroid-window">
-                      <span className="font-serif text-2xl leading-tight group-hover:underline xl:text-3xl">{m.name}</span>
-                      <span className="font-hand text-xl leading-6 text-blush">{m.note}</span>
-                    </span>
-                    <Image src={MARKS[i].src} alt="" sizes="120px" className={`absolute h-auto ${MARKS[i].place}`} />
-                  </Link>
-                </li>
-              ))}
+            <ul className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-10">
+              {MOODS.map((m, i) => {
+                const video = parseVideo(moodVideos[m.slug]);
+                return (
+                  // Wide enough that the picture area stays over YouTube's 200px minimum. Only empty frames are tilted.
+                  <li key={m.slug} className="w-[17rem] max-w-full text-center">
+                    <div className={video ? "" : TILTS[i]}>
+                      <Polaroid frame={FRAMES[i]} video={video} title={`${m.name} video`} />
+                    </div>
+                    <Link href={`/moods/${m.slug}`} className="group mt-3 block min-h-11">
+                      <span className="block font-serif text-3xl leading-tight group-hover:underline">{m.name}</span>
+                      <span className="block font-hand text-2xl leading-7 text-blush">{m.note}</span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </section>

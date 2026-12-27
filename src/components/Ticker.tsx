@@ -12,7 +12,7 @@ export function Ticker() {
   const [paused, setPaused] = useState(false);
   const run = LINES.map((l) => <span key={l} className="px-4">{l} <span aria-hidden="true" className="pl-6">✶</span></span>);
   return (
-    <aside aria-label="Announcements" className={`fixed inset-x-0 bottom-0 z-40 flex bg-ink font-serif text-base italic text-paper ${paused ? "ticker-paused" : ""}`}>
+    <aside aria-label="Announcements" className={`ticker fixed inset-x-0 bottom-0 z-40 flex bg-ink font-serif text-base italic text-paper ${paused ? "ticker-paused" : ""}`}>
       <button type="button" onClick={() => setPaused(!paused)} className="min-h-11 min-w-16 shrink-0 cursor-pointer border-r border-paper/30 px-3 font-sans text-xs font-bold not-italic motion-reduce:hidden">
         {paused ? "play" : "pause"}
       </button>
