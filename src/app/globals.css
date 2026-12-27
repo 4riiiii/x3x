@@ -51,9 +51,9 @@ section[id] { scroll-margin-top: 1rem; }
 /* Zebra frame holding embossed burgundy panels. */
 .zebra { background: #15110f url("../assets/zebra.webp") repeat; background-size: 180px auto; }
 .panel { background: #3f0b0d url("../assets/burgundy.webp") repeat; background-size: 700px auto; color: var(--color-paper); box-shadow: 0 10px 30px rgb(0 0 0 / 0.55); }
-.panel /* A bar fixed to the screen would slide over a playing video, so it stays at the foot of the page instead. */
+/* A bar fixed to the screen would slide over a playing video, so it stays at the foot of the page instead. */
 body:has(.has-video) .ticker { position: static; }
-.label { background: var(--color-paper); color: var(--color-ink); }
+.panel .label { background: var(--color-paper); color: var(--color-ink); }
 
 /* Glossy gel running off the hero onto the section below. The image tiles sideways. */
 .gel { position: relative; z-index: 10; height: 210px; margin: -24px 0 -186px; background: url("../assets/gel.webp") repeat-x left top / 900px 210px; filter: drop-shadow(0 6px 5px rgb(0 0 0 / 0.45)); pointer-events: none; }
