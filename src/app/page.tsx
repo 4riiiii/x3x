@@ -3,12 +3,12 @@ import Link from "next/link";
 import { Poster, Scene } from "@/components/art";
 import { Barcode, Clip, Star, Tape, Torn } from "@/components/bits";
 import { Countdown } from "@/components/Countdown";
+import { CutOutNote } from "@/components/CutOutNote";
 import { FilmCard } from "@/components/FilmCard";
 import { SurpriseMe } from "@/components/SurpriseMe";
 import { FILMS, getMood, MOODS } from "@/lib/films";
 import { SITE_NAME } from "@/lib/site";
 import leopard from "@/assets/leopard.webp";
-import crocStar from "@/assets/croc-star.webp";
 
 // Stage 1 stand-ins; drops and picks come from the database later.
 const DROP_THEME = "things that happen after dark";
@@ -33,17 +33,11 @@ export default function Home() {
           </h1>
           <Star className="absolute left-0 top-24 size-12 -rotate-12 sm:left-16 sm:size-24" />
           <Star pattern="leopard" className="absolute right-0 top-64 size-12 rotate-12 sm:right-12 sm:top-40 sm:size-24" />
-          <p className="mx-auto mt-6 w-fit -rotate-2 rounded-[50%] border border-paper px-8 py-2 font-hand text-2xl">* a little film for tonight</p>
+          <CutOutNote />
           <div className="mt-8">
             <SurpriseMe slugs={FILMS.map((f) => f.slug)} />
           </div>
         </div>
-        <Image
-          src={crocStar}
-          alt=""
-          sizes="(min-width: 1280px) 210px, (min-width: 1024px) 170px, 80px"
-          className="pointer-events-none absolute bottom-28 right-2 h-auto w-20 rotate-12 drop-shadow-[0_8px_10px_rgb(67_32_46/0.5)] lg:bottom-20 lg:right-8 lg:w-[170px] xl:right-24 xl:w-[210px]"
-        />
         {/* Sits on the torn edge: below the button on small screens, in the left margin on wide ones. */}
         <Image
           src={leopard}
