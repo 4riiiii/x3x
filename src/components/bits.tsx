@@ -1,17 +1,47 @@
-import type { ReactNode } from "react";
+/** Original scrapbook pieces: stars, tape, clips and torn edges. All decorative. */
 
-export function Starburst({ children, className = "", color = "bg-acid" }: { children: ReactNode; className?: string; color?: string }) {
+const STAR = "M50 4l11 33 35 1-28 21 10 34-28-20-28 20 10-34L4 38l35-1z";
+
+export function Star({ className = "", pattern }: { className?: string; pattern?: "leopard" | "zebra" }) {
+  const id = `star-${pattern}`;
   return (
-    <span className={`wobble inline-grid aspect-square place-items-center ${className}`}>
-      <span className="burst col-start-1 row-start-1 size-full bg-ink" />
-      <span className={`burst col-start-1 row-start-1 size-[90%] ${color}`} />
-      <span className="relative col-start-1 row-start-1 max-w-[70%] text-center font-shout leading-none">{children}</span>
-    </span>
+    <svg viewBox="0 0 100 100" aria-hidden="true" className={className}>
+      {pattern && (
+        <defs>
+          <pattern id={id} width="30" height="30" patternUnits="userSpaceOnUse">
+            <rect width="30" height="30" fill={pattern === "leopard" ? "#d9b89c" : "#f8f3ee"} />
+            {pattern === "leopard" ? (
+              <g fill="none" stroke="#2a1a14" strokeWidth="3" strokeLinecap="round">
+                <path d="M5 8q4-5 8 0M13 11q-4 4-8 1M20 20q5-4 7 2M25 25q-5 3-8-2M22 5h2M7 23h3" />
+              </g>
+            ) : (
+              <path fill="#171215" d="M0 4q15 7 30 0v6q-15 6-30 0zM0 19q12-8 30 2v5q-17-9-30-2z" />
+            )}
+          </pattern>
+        </defs>
+      )}
+      <path d={STAR} fill={pattern ? `url(#${id})` : "currentColor"} />
+    </svg>
   );
 }
 
-export function PriceTag({ children, className = "bg-acid" }: { children: ReactNode; className?: string }) {
-  return <span className={`price-tag inline-block py-1 pl-6 pr-3 font-vhs text-xl leading-6 ${className}`}>{children}</span>;
+export function Tape({ className = "" }: { className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`pointer-events-none absolute h-6 w-20 bg-[#e5c3c9]/85 [clip-path:polygon(0_8%,6%_0,11%_12%,17%_0,100%_4%,94%_28%,100%_52%,95%_76%,100%_100%,8%_94%,0_100%,5%_70%,0_46%,6%_24%)] ${className}`}
+    />
+  );
+}
+
+export function Clip({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 40 56" aria-hidden="true" className={`pointer-events-none absolute h-12 w-9 drop-shadow-sm ${className}`}>
+      <path fill="none" stroke="#8d8689" strokeWidth="2.5" d="M13 32L9 10q-1-6 11-6t11 6l-4 22" />
+      <path fill="#171215" d="M5 30h30l3 22H2z" />
+      <path stroke="#fff" strokeOpacity=".35" strokeWidth="2" d="M7 36h26" />
+    </svg>
+  );
 }
 
 export function Barcode({ code }: { code: string }) {
@@ -22,20 +52,17 @@ export function Barcode({ code }: { code: string }) {
   const positions = bars.map((_, i) => bars.slice(0, i).reduce((a, b) => a + b, 0));
   const width = positions.at(-1)! + bars.at(-1)!;
   return (
-    <span aria-hidden="true" className="inline-block border-2 border-ink bg-white px-2 pt-1 text-ink">
-      <svg viewBox={`0 0 ${width} 20`} preserveAspectRatio="none" className="h-6 w-28">
-        {bars.map((w, i) => (i % 2 ? null : <rect key={i} x={positions[i]} width={w} height="20" />))}
-      </svg>
-      <span className="block font-vhs text-sm leading-4">X3X-{code.toUpperCase()}</span>
-    </span>
+    <svg aria-hidden="true" viewBox={`0 0 ${width} 20`} preserveAspectRatio="none" className="inline-block h-6 w-28 fill-current">
+      {bars.map((w, i) => (i % 2 ? null : <rect key={i} x={positions[i]} width={w} height="20" />))}
+    </svg>
   );
 }
 
-/** Torn-paper edge. `color` is the colour of the paper doing the tearing. */
-export function Torn({ color, flip = false }: { color: string; flip?: boolean }) {
+/** Torn-paper edge. `color` sets the two papers: text- is the one tearing, bg- the one behind. */
+export function Torn({ color }: { color: string }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 400 20" preserveAspectRatio="none" className={`torn ${color} ${flip ? "rotate-180" : ""}`}>
-      <path fill="currentColor" d="M0 20V9l17 6 14-11 22 9 19-7 16 10 25-13 18 9 21-4 17 10 24-12 20 8 15-6 26 10 19-13 23 11 17-6 21 9 18-11 24 8 17-7 20 6 7-3v12z" />
+    <svg aria-hidden="true" viewBox="0 0 400 20" preserveAspectRatio="none" className={`torn ${color}`}>
+      <path fill="currentColor" d="M0 20V11l9 2 7-5 12 4 10-2 8 4 14-6 9 3 13-1 8 5 15-4 7-4 12 6 11-2 9 3 13-7 10 4 14 1 8-5 12 6 9-2 15 3 8-6 11 4 13-3 10 5 12-6 9 2 14-2 8 6 11-4 13 1 10-5 9 6 12-3 8 2 9-4L400 12V20z" />
     </svg>
   );
 }

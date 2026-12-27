@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Barcode, PriceTag, Starburst, Torn } from "@/components/bits";
+import { Barcode, Star, Tape, Torn } from "@/components/bits";
 import { AddToList, ReviewForm, Stickers } from "@/components/FilmActions";
 import { FilmCard } from "@/components/FilmCard";
 import { OutOfStock } from "@/components/OutOfStock";
@@ -28,43 +28,47 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
 
   return (
     <>
-      <section className="bg-royal px-4 py-6 text-cream">
+      <section className="paper-rose px-4 pb-10 pt-4">
         <div className="mx-auto max-w-4xl">
-          <Link href={`/moods/${mood.slug}`} className="inline-flex min-h-11 items-center font-vhs text-2xl uppercase text-acid underline-offset-4 hover:underline">
-            ◀ {mood.name}
+          <Link href={`/moods/${mood.slug}`} className="inline-flex min-h-11 items-center text-sm font-bold underline-offset-4 hover:underline">
+            ← {mood.name.toLowerCase()}
           </Link>
           {/* The real player arrives in stage 2. Nothing is ever layered over this box. */}
-          <div className="mt-2 border-4 border-ink shadow-[8px_8px_0_#000]">
+          <div className="print mt-2 p-2 sm:p-3">
             <OutOfStock />
           </div>
-          <h1 className="mt-6 font-shout text-[clamp(1.75rem,6vw,3rem)] uppercase leading-tight text-acid">{film.title}</h1>
-          <div className="mt-3 flex flex-wrap items-center gap-3 text-ink">
-            <PriceTag>{film.runtimeMinutes} MIN</PriceTag>
-            {film.isPlaceholder && <span className="border-2 border-ink bg-hotpink px-2 text-sm font-extrabold uppercase">Placeholder film</span>}
-          </div>
-          <p className="mt-3 text-lg">{film.blurb}</p>
+          <h1 className="display mt-8 text-[clamp(2.25rem,8vw,4.5rem)]">{film.title}</h1>
+          <p className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="label">{film.runtimeMinutes} min</span>
+            {film.isPlaceholder && <span className="label">placeholder film</span>}
+          </p>
+          <p className="mt-3 max-w-xl text-lg">{film.blurb}</p>
         </div>
       </section>
 
-      <Torn color="text-royal bg-acid" flip />
-      <section aria-labelledby="stickers-h" className="bg-acid px-4 py-8">
+      <Torn color="bg-rose text-blush" />
+      <section aria-labelledby="stickers-h" className="paper-blush px-4 py-10">
         <div className="mx-auto max-w-4xl space-y-6">
-          <h2 id="stickers-h" className="font-techno text-lg uppercase sm:text-2xl">How did that make you feel?</h2>
+          <h2 id="stickers-h" className="font-serif text-3xl italic">how did that make you feel?</h2>
           <Stickers />
           <AddToList />
         </div>
       </section>
 
-      <div className="checker" />
-      <section aria-labelledby="reviews-h" className="bg-cream px-4 py-8">
+      <Torn color="bg-blush text-paper" />
+      <section aria-labelledby="reviews-h" className="paper-cream px-4 py-10">
         <div className="mx-auto max-w-2xl">
-          <h2 id="reviews-h" className="font-shout text-3xl uppercase">Real* customers say</h2>
-          <p className="text-sm">*Not yet. These two are samples.</p>
-          <ul className="mb-8 mt-4 space-y-4">
-            {SAMPLE_REVIEWS.map((r) => (
-              <li key={r.user} className="border-[3px] border-ink bg-white p-4">
-                <p className="text-base">{r.text}</p>
-                <p className="mt-2 text-sm font-bold">@{r.user} <span className="ml-2 bg-ink px-2 text-xs uppercase text-cream">Sample review</span></p>
+          <h2 id="reviews-h">
+            <span className="label text-lg">one line</span>
+            <span className="display block text-5xl">Reviews</span>
+          </h2>
+          <p className="mt-2 text-sm">These two are samples. Real ones arrive with sign-in.</p>
+          <ul className="mb-8 mt-6 space-y-6">
+            {SAMPLE_REVIEWS.map((r, i) => (
+              <li key={r.user} className={`print relative p-5 ${i % 2 ? "rotate-1" : "-rotate-1"}`}>
+                <Tape className="-top-3 left-6 -rotate-3" />
+                <p>{r.text}</p>
+                <p className="mt-2 text-sm"><span className="font-hand text-xl text-rose">@{r.user}</span> <span className="ml-2 text-xs font-bold uppercase tracking-widest">Sample review</span></p>
               </li>
             ))}
           </ul>
@@ -73,17 +77,18 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
       </section>
 
       {next && (
-        <section aria-labelledby="next-h" className="bg-hotpink px-4 py-10">
-          <div className="mx-auto max-w-md">
-            <div className="mb-5 flex items-center justify-between gap-3">
-              <h2 id="next-h" className="font-shout text-3xl uppercase">But wait, there&apos;s more!</h2>
-              <Starburst className="size-20 shrink-0 rotate-6 text-sm">NEXT UP</Starburst>
+        <>
+          <Torn color="bg-paper text-blush" />
+          <section aria-labelledby="next-h" className="paper-blush px-4 py-10">
+            <div className="relative mx-auto max-w-sm">
+              <Star pattern="leopard" className="absolute -top-2 right-0 size-14 rotate-12" />
+              <p className="font-hand text-3xl">one more?</p>
+              <h2 id="next-h" className="mb-8 mt-1 pr-16 font-serif text-3xl italic">next in {mood.name.toLowerCase()}</h2>
+              <FilmCard film={next} tilt="-rotate-1" />
+              <div className="mt-8 text-center"><Barcode code={film.id} /></div>
             </div>
-            <p className="mb-4 font-extrabold uppercase">Next in {mood.name}</p>
-            <FilmCard film={next} tilt="-rotate-2" />
-            <div className="mt-8 text-center"><Barcode code={film.id} /></div>
-          </div>
-        </section>
+          </section>
+        </>
       )}
     </>
   );

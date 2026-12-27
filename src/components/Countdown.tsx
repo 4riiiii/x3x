@@ -27,11 +27,11 @@ export function Countdown() {
   ] as const;
 
   return (
-    <div role="timer" aria-label="Time until the next drop" className="sticker inline-flex gap-2 bg-ink p-2 font-vhs text-acid">
+    <div role="timer" aria-label="Time until the next drop" className="inline-flex gap-1">
       {units.map(([label, value]) => (
-        <span key={label} className="min-w-14 text-center">
-          <span className="block text-4xl leading-8">{value === null ? "--" : String(value).padStart(2, "0")}</span>
-          <span className="text-lg uppercase">{label}</span>
+        <span key={label} className="min-w-14 border border-current px-1 py-1 text-center">
+          <span className="block font-serif text-3xl tabular-nums">{value === null ? "--" : String(value).padStart(2, "0")}</span>
+          <span className="text-xs">{label}</span>
         </span>
       ))}
     </div>

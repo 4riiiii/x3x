@@ -1,87 +1,81 @@
 import type { Film, MoodSlug } from "@/lib/films";
 
-const ink = { stroke: "#000", strokeWidth: 5, strokeLinejoin: "round", strokeLinecap: "round" } as const;
-
-/** Original "product" drawings, one per mood. */
-const PRODUCTS: Record<MoodSlug, React.ReactNode> = {
+/**
+ * Original two-tone "photographs", one scene per mood, printed with halftone dots.
+ * Placeholder sleeves and mood prints until real stills exist.
+ */
+const SCENES: Record<MoodSlug, React.ReactNode> = {
   "dinners-ready": (
-    <g {...ink}>
-      <path fill="#FFF6DC" d="M20 96h160l-14 52H34z" />
-      <path fill="#1B2BE0" d="M32 104h56l-4 34H42z" />
-      <circle cx="115" cy="120" r="17" fill="#F4F01E" />
-      <circle cx="148" cy="119" r="13" fill="#FF4FA3" />
-      <path fill="none" d="M62 80c-12-14 12-20 0-36M100 80c-12-14 12-20 0-36M138 80c-12-14 12-20 0-36" />
-    </g>
+    <>
+      <circle cx="160" cy="52" r="58" fill="#f4dde0" opacity=".35" />
+      <path fill="#f8f3ee" d="M157 66h6v62h-6z" />
+      <path fill="#fff3d9" d="M160 34q14 18 0 30q-14-12 0-30z" />
+      <path fill="#2b141d" d="M0 132h320v68H0z" />
+      <ellipse cx="78" cy="146" rx="46" ry="9" fill="#ead2d7" />
+      <ellipse cx="242" cy="146" rx="46" ry="9" fill="#ead2d7" />
+      <path fill="none" stroke="#ead2d7" strokeWidth="3" d="M126 96q0 26 12 26t12-26zM138 122v20m-10 1h20" />
+    </>
   ),
   "cant-sleep": (
-    <g {...ink}>
-      <path fill="#FFF6DC" d="M80 16h40v22H80z" />
-      <path fill="#4FA8F5" d="M84 38h32l26 30v80q0 10-10 10H68q-10 0-10-10V68z" />
-      <path fill="#FFF6DC" d="M58 80h84v54H58z" />
-      <path fill="#F4F01E" d="M108 88a22 22 0 1 0 14 34 18 18 0 0 1-14-34z" />
-      <path fill="none" d="M150 30h18l-18 20h18M170 8h10l-10 12h10" />
-    </g>
+    <>
+      <path fill="#2b141d" d="M70 18h180v164H70z" />
+      <path fill="#f8f3ee" d="M172 40a34 34 0 1 0 38 44a28 28 0 0 1-38-44z" />
+      <path stroke="#ead2d7" strokeWidth="6" fill="none" d="M70 18h180v164H70zM160 18v164M70 110h180" />
+      <path fill="#ead2d7" d="M38 10h46q-6 90 12 180H38zM282 10h-46q6 90-12 180h58z" />
+    </>
   ),
   "need-a-cry": (
-    <g {...ink}>
-      <path fill="#FFF6DC" d="M70 76c0-30 24-20 24-48 14 14 34 8 30 30 12-4 16 6 8 18z" />
-      <path fill="#FF4FA3" d="M36 74h128v80H36z" />
-      <path fill="#000" d="M68 74h64l-8 10H76z" />
-      <path fill="#4FA8F5" d="M100 98c14 18 20 26 20 34a20 20 0 0 1-40 0c0-8 6-16 20-34zM172 36c8 10 11 15 11 20a11 11 0 0 1-22 0c0-5 3-10 11-20zM28 32c8 10 11 15 11 20a11 11 0 0 1-22 0c0-5 3-10 11-20z" />
-    </g>
+    <>
+      <path fill="#2b141d" d="M0 146q70-26 150-6t170-8v68H0z" />
+      <path fill="#171215" d="M150 92a13 13 0 1 1 1 0zM138 108q13-12 26 0l5 52h-36z" />
+      <g stroke="#f8f3ee" strokeWidth="1.6" strokeLinecap="round" opacity=".75">
+        <path d="M30 20l-8 22M76 54l-8 22M120 14l-8 22M196 34l-8 22M250 8l-8 22M292 62l-8 22M46 100l-8 22M226 88l-8 22M172 6l-8 22M104 80l-8 22M270 116l-8 22" />
+      </g>
+    </>
   ),
   "freak-me-out": (
-    <g {...ink}>
-      <path fill="#F4F01E" d="M62 22h76v22H62z" />
-      <path fill="#FFF6DC" d="M56 44h88q14 8 14 24v76q0 14-14 14H56q-14 0-14-14V68q0-16 14-24z" />
-      <circle cx="100" cy="102" r="36" fill="#fff" />
-      <circle cx="108" cy="104" r="17" fill="#1B2BE0" />
-      <circle cx="110" cy="105" r="7" fill="#000" />
-      <path fill="none" stroke="#F0421C" d="M66 92l14 6M68 122l14-8M92 68l4 12" />
-      <path fill="none" d="M16 60l14 10M184 60l-14 10M14 116h16M186 116h-16" />
-    </g>
+    <>
+      <path fill="#2b141d" d="M0 0h320v200H0z" />
+      <path fill="#f4dde0" d="M140 34h40v132h-40z" />
+      <path fill="#f4dde0" opacity=".28" d="M140 166h40l74 34H92z" />
+      <path fill="#171215" d="M162 62a9 9 0 1 1 1 0zM154 74q9-6 18 0l3 92h-24z" />
+      <path fill="#43202e" d="M180 34l30 -10v150l-30-8z" />
+    </>
   ),
   "make-me-laugh": (
-    <g {...ink}>
-      <path fill="#F0421C" d="M30 92c0-80 140-80 140 0z" />
-      <path fill="#fff" d="M34 80h132v18l-17 10-16-10-16 10-17-10-17 10-16-10-16 10-17-10z" />
-      <path fill="#fff" d="M34 132l17-10 16 10 16-10 17 10 17-10 16 10 16-10 17 10v10H34z" />
-      <path fill="#F0421C" d="M30 138h140c0 36-140 36-140 0z" />
-      <path fill="#FFF6DC" d="M170 100h16v-14h10v40h-10v-14h-16z" />
-    </g>
+    <>
+      <path fill="#2b141d" d="M0 150h320v50H0z" />
+      <path stroke="#f8f3ee" strokeWidth="1.5" d="M160 0v42" />
+      <circle cx="160" cy="88" r="46" fill="#ead2d7" />
+      <g fill="none" stroke="#43202e" strokeWidth="1.5">
+        <path d="M116 74h88M114 90h92M118 106h84M160 42v92" />
+        <ellipse cx="160" cy="88" rx="22" ry="46" />
+      </g>
+      <g fill="#f8f3ee">
+        <path d="M74 50l4 12 12 4-12 4-4 12-4-12-12-4 12-4zM246 88l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM236 30l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" />
+      </g>
+    </>
   ),
 };
 
-export function MoodArt({ mood, className = "" }: { mood: MoodSlug; className?: string }) {
+const TONES = ["#a5506c", "#7d5560", "#8a3f57", "#96707a"];
+
+export function Scene({ mood, tone = 0, flip = false, className = "" }: { mood: MoodSlug; tone?: number; flip?: boolean; className?: string }) {
   return (
-    <svg viewBox="0 0 200 170" aria-hidden="true" className={className}>
-      {PRODUCTS[mood]}
+    <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className={`block ${className}`}>
+      <defs>
+        <pattern id="halftone" width="5" height="5" patternUnits="userSpaceOnUse">
+          <circle cx="2.5" cy="2.5" r="1.1" fill="#171215" opacity=".22" />
+        </pattern>
+      </defs>
+      <rect width="320" height="200" fill={TONES[tone % TONES.length]} />
+      <g transform={flip ? "matrix(-1 0 0 1 320 0)" : undefined}>{SCENES[mood]}</g>
+      <rect width="320" height="200" fill="url(#halftone)" />
     </svg>
   );
 }
 
-const PALETTE = ["#1B2BE0", "#F4F01E", "#F0421C", "#FF4FA3", "#4FA8F5", "#FFF6DC"];
-
-/** Generated placeholder sleeve art: sunburst plus a simple shape, seeded by film id. */
 export function Poster({ film, className = "" }: { film: Film; className?: string }) {
   const n = Number(film.id.replace(/\D/g, "")) || 0;
-  const bg = PALETTE[n % 6];
-  const ray = PALETTE[(n + 2) % 6];
-  const fg = PALETTE[(n + 4) % 6];
-  const shapes = [
-    <circle key="c" cx="160" cy="90" r="44" />,
-    <path key="t" d="M160 40l52 92H108z" />,
-    <path key="h" d="M116 92l44-40 44 40v44h-88z" />,
-    <path key="s" d="M160 40l14 34 37 3-28 24 9 36-32-20-32 20 9-36-28-24 37-3z" />,
-    <path key="m" d="M176 44a48 48 0 1 0 28 74 40 40 0 0 1-28-74z" />,
-  ];
-  return (
-    <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className={`block ${className}`}>
-      <rect width="320" height="180" fill={bg} />
-      {Array.from({ length: 9 }, (_, i) => (
-        <path key={i} fill={ray} d="M160 90L400 60v40z" transform={`rotate(${i * 40 + n * 13} 160 90)`} />
-      ))}
-      <g fill={fg} stroke="#000" strokeWidth="5" strokeLinejoin="round">{shapes[n % shapes.length]}</g>
-    </svg>
-  );
+  return <Scene mood={film.mood} tone={n} flip={n % 2 === 0} className={className} />;
 }

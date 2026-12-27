@@ -1,21 +1,21 @@
 import Link from "next/link";
 import { getMood, type Film } from "@/lib/films";
 import { Poster } from "./art";
+import { Tape } from "./bits";
 
 export function FilmCard({ film, tilt = "" }: { film: Film; tilt?: string }) {
   return (
-    <Link href={`/films/${film.slug}`} className={`group sticker flex h-full flex-col bg-cream ${tilt}`}>
-      <span className="relative block border-b-[3px] border-ink">
-        <Poster film={film} className="aspect-video w-full" />
-        <span className="absolute bottom-2 right-2 border-2 border-ink bg-ink px-2 font-vhs text-xl leading-6 text-cream">{film.runtimeMinutes} MIN</span>
-        {film.isPlaceholder && (
-          <span className="absolute left-2 top-2 -rotate-3 border-2 border-ink bg-acid px-2 text-xs font-extrabold uppercase">Placeholder</span>
-        )}
-      </span>
-      <span className="flex flex-1 flex-col gap-1 p-3">
-        <span className="font-extrabold leading-snug group-hover:underline">{film.title}</span>
-        <span className="text-sm">{film.blurb}</span>
-        <span className="mt-auto pt-2 font-vhs text-lg uppercase">{getMood(film.mood)?.name}</span>
+    <Link href={`/films/${film.slug}`} className={`group print lift relative flex h-full flex-col p-2 pb-4 ${tilt}`}>
+      <Tape className="-top-3 left-1/2 -translate-x-1/2 -rotate-3" />
+      <Poster film={film} className="aspect-[4/3] w-full" />
+      <span className="flex flex-1 flex-col px-1 pt-3">
+        <span className="font-serif text-lg leading-tight group-hover:underline">{film.title}</span>
+        <span className="mt-1 text-sm">{film.blurb}</span>
+        <span className="mt-auto flex flex-wrap items-baseline justify-between gap-x-2 pt-3">
+          <span className="font-hand text-xl text-rose">{getMood(film.mood)?.name.toLowerCase()}</span>
+          <span className="text-xs font-bold">{film.runtimeMinutes} min</span>
+        </span>
+        {film.isPlaceholder && <span className="mt-1 text-xs font-bold uppercase tracking-widest">Placeholder</span>}
       </span>
     </Link>
   );
