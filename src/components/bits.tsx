@@ -34,16 +34,6 @@ export function Tape({ className = "" }: { className?: string }) {
   );
 }
 
-export function Clip({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 40 56" aria-hidden="true" className={`pointer-events-none absolute h-12 w-9 drop-shadow-sm ${className}`}>
-      <path fill="none" stroke="#8d8689" strokeWidth="2.5" d="M13 32L9 10q-1-6 11-6t11 6l-4 22" />
-      <path fill="#171215" d="M5 30h30l3 22H2z" />
-      <path stroke="#fff" strokeOpacity=".35" strokeWidth="2" d="M7 36h26" />
-    </svg>
-  );
-}
-
 export function Barcode({ code }: { code: string }) {
   const bars = [...`${code}x3x${code}`].flatMap((c, i) => {
     const n = c.charCodeAt(0) + i;
