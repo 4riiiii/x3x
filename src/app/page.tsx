@@ -17,6 +17,8 @@ import handset from "@/assets/handset.webp";
 import dinner from "@/assets/dinner.webp";
 import horror from "@/assets/horror.webp";
 import cry from "@/assets/cry.webp";
+import laugh from "@/assets/laugh.webp";
+import sleep from "@/assets/sleep.webp";
 
 // Stage 1 stand-ins; drops and picks come from the database later.
 const DROP_THEME = "things that happen after dark";
@@ -25,7 +27,7 @@ const PICKS = [4, 0, 9, 6, 2, 8, 5, 1, 7, 3].map((i) => FILMS[i]);
 const TILTS = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2", "-rotate-1"];
 
 /** Moods whose floating card is a photo instead of a plain black one. */
-const PICTURES: Partial<Record<MoodSlug, StaticImageData>> = { "dinners-ready": dinner, "need-a-cry": cry, "freak-me-out": horror };
+const PICTURES: Partial<Record<MoodSlug, StaticImageData>> = { "dinners-ready": dinner, "cant-sleep": sleep, "need-a-cry": cry, "freak-me-out": horror, "make-me-laugh": laugh };
 
 export default function Home() {
   return (

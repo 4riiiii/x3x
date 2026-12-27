@@ -9,7 +9,7 @@ import type { Video } from "@/lib/video";
 export type DeskItem = { slug: string; name: string; note: string; video: Video | null; picture?: StaticImageData };
 
 /** Where each waiting video floats on wide screens. On small ones they sit in a row underneath. */
-const SPOTS = ["lg:left-0 lg:top-6", "lg:left-6 lg:top-[19rem]", "lg:right-8 lg:top-0", "lg:right-0 lg:top-[15rem]", "lg:right-6 lg:top-[31rem]"];
+const SPOTS = ["lg:left-0 lg:top-6", "lg:left-6 lg:top-[19rem]", "lg:right-8 lg:top-0", "lg:right-0 lg:top-[15rem]", "lg:right-4 lg:top-[30rem]"];
 const SWIPE = 40;
 
 export function Desk({ items }: { items: DeskItem[] }) {
