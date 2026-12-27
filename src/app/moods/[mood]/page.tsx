@@ -29,7 +29,7 @@ export default async function MoodPage({ params }: PageProps<"/moods/[mood]">) {
           <Star className="absolute -top-4 right-2 size-10 rotate-12 sm:size-20" />
         </div>
       </section>
-      <Torn color="bg-rose text-paper" />
+      <Torn color="paper-rose text-paper" />
       <section aria-label={`${mood.name} films`} className="paper-cream px-4 py-10">
         <ul className="mx-auto grid max-w-3xl gap-10 sm:grid-cols-2">
           {films.map((f, i) => (

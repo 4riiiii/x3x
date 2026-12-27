@@ -46,7 +46,7 @@ export default async function FilmPage({ params }: PageProps<"/films/[slug]">) {
         </div>
       </section>
 
-      <Torn color="bg-rose text-blush" />
+      <Torn color="paper-rose text-blush" />
       <section aria-labelledby="stickers-h" className="paper-blush px-4 py-10">
         <div className="mx-auto max-w-4xl space-y-6">
           <h2 id="stickers-h" className="font-serif text-3xl italic">how did that make you feel?</h2>

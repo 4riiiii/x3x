@@ -37,7 +37,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Torn color="bg-rose text-paper" />
+      <Torn color="paper-rose text-paper" />
       <section id="moods" aria-labelledby="moods-h" className="paper-cream px-4 py-10">
         <div className="mx-auto max-w-6xl">
           <h2 id="moods-h">
