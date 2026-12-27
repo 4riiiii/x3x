@@ -9,6 +9,7 @@ import { SurpriseMe } from "@/components/SurpriseMe";
 import { FILMS, getMood, MOODS } from "@/lib/films";
 import { SITE_NAME } from "@/lib/site";
 import kitten from "@/assets/kitten.webp";
+import sequinStar from "@/assets/sequin-star.webp";
 
 // Stage 1 stand-ins; drops and picks come from the database later.
 const DROP_THEME = "things that happen after dark";
@@ -32,7 +33,12 @@ export default function Home() {
             <span className="display block text-[clamp(2.5rem,11vw,6rem)] italic">for?</span>
           </h1>
           <Star className="absolute left-0 top-24 size-12 -rotate-12 sm:left-16 sm:size-24" />
-          <Star pattern="leopard" className="absolute right-0 top-64 size-12 rotate-12 sm:right-12 sm:top-40 sm:size-24" />
+          <Image
+            src={sequinStar}
+            alt=""
+            sizes="(min-width: 640px) 128px, 56px"
+            className="pointer-events-none absolute right-0 top-64 h-auto w-14 drop-shadow-[0_5px_8px_rgb(67_32_46/0.45)] sm:right-8 sm:top-36 sm:w-32"
+          />
           <CutOutNote />
           <div className="mt-8">
             <SurpriseMe slugs={FILMS.map((f) => f.slug)} />
