@@ -9,7 +9,7 @@ const LINKS = [
 
 export function Header() {
   return (
-    <header className="paper-cream border-b border-ink/20">
+    <header className="paper-cream relative z-10 shrink-0 border-b border-ink/20">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
         <Link href="/" className="flex min-h-11 items-center font-serif text-3xl italic" aria-label={`${SITE_NAME} home`}>
           {SITE_NAME}
