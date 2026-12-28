@@ -23,19 +23,21 @@ export default async function ListPage({ params }: PageProps<"/moods/[mood]">) {
   const dive = list.slug === "freak-me-out";
 
   return (
-    <div className={`theme theme-${list.slug} ${dive ? "" : "px-4 py-10"}`}>
-      {dive ? (
-        <ChestDive name={list.name} note={list.note} />
-      ) : (
+    <div className={`theme theme-${list.slug} px-4 py-10`}>
+      {dive && (
+        <>
+          <div aria-hidden="true" className="eye-wall" />
+          <ChestDive />
+        </>
+      )}
+      <div className={dive ? "dive-after" : ""}>
         <header className="theme-card mx-auto max-w-2xl p-6 text-center">
-          {picture && <Image src={picture} alt="" sizes="220px" preload className="mx-auto mb-4 h-auto w-44 -rotate-2 border-8 border-[#fffdfb] shadow-lg sm:w-56" />}
+          {picture && !dive && <Image src={picture} alt="" sizes="220px" preload className="mx-auto mb-4 h-auto w-44 -rotate-2 border-8 border-[#fffdfb] shadow-lg sm:w-56" />}
           <p className="font-hand text-3xl">{list.note}</p>
           <h1 className="display mt-2 text-[clamp(3rem,14vw,7rem)]">{list.name}</h1>
           <p className="mt-3">{list.pitch}</p>
         </header>
-      )}
 
-      <div id="inside" className={dive ? "eye-wall scroll-mt-4 px-4 py-16" : ""}>
         <section aria-label={`${list.name} films`} className="mx-auto mt-8 max-w-2xl space-y-8">
           {films.map((f) => {
             const video = parseVideo(f.url);

@@ -118,39 +118,24 @@ body:has(.has-video) .ticker { position: static; }
   --card: #17090a; --card-ink: #ffd9b0;
   background: #070303; color: #ffd9b0;
 }
-.eye-wall { background: #7c1423 url("../assets/eyes.webp") top center / min(100%, 640px) repeat; }
-.dive-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; overflow: hidden; padding-block: 1rem; }
-.dive-body { position: relative; width: min(94%, 35rem, calc((100svh - 13rem) * 0.9)); min-width: 17rem; }
+/* One still layer behind the page, so the eyes never jump or scroll. */
+.eye-wall { position: fixed; inset: 0; z-index: -1; background: #7c1423 url("../assets/eyes.webp") center / 860px repeat; }
+.theme-freak-me-out { position: relative; isolation: isolate; background: transparent; }
+.dive { display: flex; justify-content: center; overflow: hidden; margin: -2.5rem -1rem 2rem; padding-block: 1rem; background: #070303; }
+.dive-body { width: min(92%, 35rem, 76svh); }
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .dive { height: 250svh; view-timeline: --chest block; }
-    .dive-stage { position: sticky; top: 0; height: 100svh; }
-    /* Grow around the middle of the hole, and drift that point to the middle of the screen. */
-    .dive-body {
-      transform-origin: 62% 53%;
-      animation-name: dive;
-      animation-timing-function: ease-in;
-      animation-fill-mode: both;
-      animation-timeline: --chest;
-      animation-range: contain 0% contain 100%;
-    }
-    /* The label goes before it can balloon with the zoom. */
-    .dive-label {
-      animation-name: dive-label;
-      animation-fill-mode: both;
-      animation-timeline: --chest;
-      animation-range: contain 0% contain 100%;
-    }
+  .dive {
+    position: fixed; inset: 0; z-index: 100; align-items: center; margin: 0; background: none; pointer-events: none;
+    animation: dive-gone 4.8s linear forwards;
   }
+  /* The shadow keeps the screen dark around the picture while the hole stays see-through. */
+  .dive-body { box-shadow: 0 0 0 100vmax #070303; transform-origin: 62% 55%; animation: dive 4.8s cubic-bezier(0.6, 0, 0.8, 0.45) forwards; }
+  /* The page waits its turn, so nothing ever sits on top of a video player. */
+  .dive-after { animation: dive-after 4.8s linear both; }
 }
-@keyframes dive-label {
-  8% { opacity: 1; visibility: visible; }
-  20%, 100% { opacity: 0; visibility: hidden; }
-}
-@keyframes dive {
-  10% { transform: none; }
-  to { transform: translate(-12%, -3%) scale(9); }
-}
+@keyframes dive { 0%, 20% { transform: none; } 100% { transform: translate(-12%, -5%) scale(16); } }
+@keyframes dive-gone { 85% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
+@keyframes dive-after { 0%, 84% { opacity: 0; visibility: hidden; } 100% { opacity: 1; visibility: visible; } }
 
 /* confetti */
 .theme-make-me-laugh {
