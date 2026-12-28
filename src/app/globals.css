@@ -155,6 +155,36 @@ body:has(.has-video) .ticker { position: static; }
 @keyframes peek-down { from { transform: translateY(-100%); } }
 @keyframes peek-up { from { transform: translateY(100%); } }
 
+/* characters drifting about */
+.floaters-band { display: flex; justify-content: space-around; align-items: center; gap: 0.5rem; padding: 1.5rem 0; }
+.floaters-side { display: none; }
+.floater { width: 4.75rem; height: auto; pointer-events: none; }
+.floater-big { width: 7rem; }
+@media (min-width: 1024px) {
+  .floaters-band { display: none; }
+  /* The margins either side of the 42rem column. */
+  .floaters-side { position: absolute; top: 0; bottom: 0; display: flex; width: calc(50% - 23rem); flex-direction: column; justify-content: space-between; align-items: center; }
+  .floaters-left { left: 0; }
+  .floaters-right { right: 0; }
+  .floaters-side .floater:nth-child(even) { translate: 2rem; }
+  .floaters-left .floater:nth-child(even) { translate: -2rem; }
+  .floater { width: 6.5rem; }
+  .floater-big { width: 9rem; }
+}
+.hold { display: flex; width: fit-content; color: #f1ede8; }
+.hold span::after { content: "hold still"; }
+.hold:has(:checked) span::after { content: "float again"; }
+.hold:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 3px; }
+.theme:has(.hold :checked) .floater { animation-play-state: paused; }
+@media (prefers-reduced-motion: no-preference) {
+  .floater { animation: drift 7s ease-in-out infinite alternate; }
+}
+@media (prefers-reduced-motion: reduce) { .hold { display: none; } }
+@keyframes drift {
+  from { transform: translate(-8px, -14px) rotate(-8deg); }
+  to { transform: translate(8px, 14px) rotate(8deg); }
+}
+
 /* violet into sunset */
 .theme-sapphic {
   --card: #fff4f7; --card-ink: #46153f;
