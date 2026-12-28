@@ -129,6 +129,8 @@ body:has(.has-video) .ticker { position: static; }
 .dive { display: flex; justify-content: center; overflow: hidden; margin: -2.5rem -1rem 2rem; padding-block: 1rem; background: #070303; }
 .dive-body { width: min(92%, 35rem, 76svh); }
 .dive-eye { background: #000; }
+.dive-core { background: #e4dfd2; }
+.dive-core .dive-body { width: min(100%, 40rem, 82svh); }
 .dive-sky { background: #0e0d0d; }
 .dive-sky .dive-body { width: min(100%, 37.5rem, 58svh); }
 .dive-eye .dive-body { width: min(92%, 40rem, 90svh); }
@@ -140,6 +142,8 @@ body:has(.has-video) .ticker { position: static; }
   /* The shadow keeps the screen dark around the picture while the hole stays see-through. */
   .dive-body { box-shadow: 0 0 0 100vmax #070303; transform-origin: 62% 55%; animation: dive 4.8s cubic-bezier(0.6, 0, 0.8, 0.45) forwards; }
   .dive-eye .dive-body { box-shadow: 0 0 0 100vmax #000; transform-origin: 39.7% 19.9%; animation: dive-eye 4.8s cubic-bezier(0.4, 0, 0.7, 0.6) forwards; }
+  .dive-core { background: none; }
+  .dive-core .dive-body { box-shadow: 0 0 0 100vmax #e4dfd2; transform-origin: 51.3% 47%; animation: dive-core 4.8s cubic-bezier(0.4, 0, 0.7, 0.6) forwards; }
   .dive-sky { background: #0e0d0d; }
   .dive-sky .dive-body { box-shadow: none; transform-origin: 52% 45%; animation: drift 4.8s ease-in forwards; }
   /* The page waits its turn, so nothing ever sits on top of a video player. */
@@ -152,6 +156,12 @@ body:has(.has-video) .ticker { position: static; }
   45% { transform: translate(5%, 15%) scale(3); }
   70% { transform: translate(10.3%, 30.1%) scale(12); }
   100% { transform: translate(10.3%, 30.1%) scale(75); }
+}
+@keyframes dive-core {
+  0%, 25% { transform: none; }
+  50% { transform: translate(-0.6%, 1.4%) scale(3); }
+  72% { transform: translate(-1.3%, 3%) scale(14); }
+  100% { transform: translate(-1.3%, 3%) scale(90); }
 }
 @keyframes drift { from { transform: none; } to { transform: scale(1.5); } }
 @keyframes dive-gone { 85% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
