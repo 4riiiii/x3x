@@ -137,13 +137,24 @@ body:has(.has-video) .ticker { position: static; }
 @keyframes dive-gone { 85% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
 @keyframes dive-after { 0%, 84% { opacity: 0; visibility: hidden; } 100% { opacity: 1; visibility: visible; } }
 
-/* confetti */
-.theme-make-me-laugh {
-  background-color: #ffd94d;
-  background-image: radial-gradient(#e0558a 7px, transparent 8px), radial-gradient(#3b8fd0 5px, transparent 6px), radial-gradient(#fffdfb 4px, transparent 5px);
-  background-size: 110px 130px, 90px 100px, 70px 75px;
-  background-position: 0 0, 45px 55px, 20px 40px;
+/* a ring of faces leaning in */
+.theme-make-me-laugh { --card: #000; --card-ink: #f1ede8; background: #000; overflow: hidden; }
+.theme-make-me-laugh .theme-card { box-shadow: none; }
+.peek { display: block; height: auto; width: calc(100% + 2rem); max-width: none; margin-inline: -1rem; }
+.peek-top { margin-top: -2.5rem; }
+.peek-bottom { margin-bottom: -2.5rem; }
+@media (min-width: 768px) {
+  .peek { width: 38rem; margin-inline: auto; }
+  .theme-make-me-laugh header { padding-block: 0; }
+  .theme-make-me-laugh header h1 { font-size: 5rem; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .peek-top { animation: peek-down 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .peek-bottom { animation: peek-up 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both; }
+}
+@keyframes peek-down { from { transform: translateY(-100%); } }
+@keyframes peek-up { from { transform: translateY(100%); } }
+
 /* violet into sunset */
 .theme-sapphic {
   --card: #fff4f7; --card-ink: #46153f;

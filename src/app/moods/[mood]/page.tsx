@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import peekBottom from "@/assets/peek-bottom.webp";
+import peekTop from "@/assets/peek-top.webp";
 import { notFound } from "next/navigation";
 import { ChestDive } from "@/components/ChestDive";
 import { filmsInList, getList, LISTS } from "@/lib/lists";
@@ -21,6 +23,7 @@ export default async function ListPage({ params }: PageProps<"/moods/[mood]">) {
   const films = filmsInList(list.slug);
   const picture = PICTURES[list.slug];
   const dive = list.slug === "freak-me-out";
+  const peek = list.slug === "make-me-laugh";
 
   return (
     <div className={`theme theme-${list.slug} px-4 py-10`}>
@@ -30,9 +33,11 @@ export default async function ListPage({ params }: PageProps<"/moods/[mood]">) {
           <ChestDive />
         </>
       )}
+      {/* The faces sit above and below the page, never over a video. */}
+      {peek && <Image src={peekTop} alt="" preload sizes="(min-width: 768px) 608px, 100vw" className="peek peek-top" />}
       <div className={dive ? "dive-after" : ""}>
         <header className="theme-card mx-auto max-w-2xl p-6 text-center">
-          {picture && !dive && <Image src={picture} alt="" sizes="220px" preload className="mx-auto mb-4 h-auto w-44 -rotate-2 border-8 border-[#fffdfb] shadow-lg sm:w-56" />}
+          {picture && !dive && !peek && <Image src={picture} alt="" sizes="220px" preload className="mx-auto mb-4 h-auto w-44 -rotate-2 border-8 border-[#fffdfb] shadow-lg sm:w-56" />}
           <p className="font-hand text-3xl">{list.note}</p>
           <h1 className="display mt-2 text-[clamp(3rem,14vw,7rem)]">{list.name}</h1>
           <p className="mt-3">{list.pitch}</p>
@@ -74,6 +79,7 @@ export default async function ListPage({ params }: PageProps<"/moods/[mood]">) {
           </ul>
         </nav>
       </div>
+      {peek && <Image src={peekBottom} alt="Doodled faces crowding round and laughing" sizes="(min-width: 768px) 608px, 100vw" className="peek peek-bottom" />}
     </div>
   );
 }
