@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import peekBottom from "@/assets/peek-bottom.webp";
-import peekTop from "@/assets/peek-top.webp";
 import { notFound } from "next/navigation";
 import { ChestDive } from "@/components/ChestDive";
-import { Floaters } from "@/components/Floaters";
+import { StickerBand, StickerMargin } from "@/components/Stickers";
 import { filmsInList, getList, LISTS } from "@/lib/lists";
 import { PICTURES } from "@/lib/pictures";
 import { parseVideo } from "@/lib/video";
@@ -34,15 +32,14 @@ export default async function ListPage({ params }: PageProps<"/moods/[mood]">) {
           <ChestDive />
         </>
       )}
-      {/* The faces sit above and below the page, never over a video. */}
-      {peek && <Image src={peekTop} alt="" preload sizes="(min-width: 768px) 608px, 100vw" className="peek peek-top" />}
       <div className={dive ? "dive-after" : peek ? "relative" : ""}>
         {peek && (
           <>
-            <Floaters side="left" names={["haha", "party", "hmm", "love", "grin"]} />
-            <Floaters side="right" names={["stars", "tongue", "unicorn", "blush", "happy"]} />
+            <StickerMargin side="left" stickers={[["haha", 3, 0.15, 11, -12], ["party", 17, 0.8, 8, 9], ["hmm", 33, 0.25, 7, -6], ["love", 47, 0.7, 10, 14], ["grin", 64, 0.05, 9, -15], ["sob", 80, 0.65, 7, 7]]} />
+            <StickerMargin side="right" stickers={[["stars", 5, 0.6, 10, 11], ["tongue", 20, 0.1, 7, -10], ["unicorn", 35, 0.55, 13, 6], ["blush", 55, 0.05, 8, -13], ["happy", 68, 0.75, 9, 10], ["eyes", 83, 0.2, 7, -8]]} />
           </>
         )}
+        {peek && <StickerBand stickers={[["shy", 5.5, -14, 0.4], ["oh", 4.5, 8, -0.5], ["yawn", 5, -5, 0.3]]} />}
         <header className="theme-card mx-auto max-w-2xl p-6 text-center">
           {picture && !dive && !peek && <Image src={picture} alt="" sizes="220px" preload className="mx-auto mb-4 h-auto w-44 -rotate-2 border-8 border-[#fffdfb] shadow-lg sm:w-56" />}
           <p className="font-hand text-3xl">{list.note}</p>
@@ -50,7 +47,7 @@ export default async function ListPage({ params }: PageProps<"/moods/[mood]">) {
           <p className="mt-3">{list.pitch}</p>
         </header>
 
-        {peek && <Floaters names={["haha", "party", "stars", "love"]} />}
+        {peek && <StickerBand small stickers={[["haha", 6.5, -12, 0.3], ["party", 5, 10, -0.5], ["stars", 6, -6, 0.6], ["love", 6, 13, -0.2]]} />}
 
         <section aria-label={`${list.name} films`} className="mx-auto mt-8 max-w-2xl space-y-8">
           {films.map((f) => {
@@ -77,7 +74,7 @@ export default async function ListPage({ params }: PageProps<"/moods/[mood]">) {
           {!films.length && <p className="theme-card p-6 text-center font-hand text-3xl">nothing on this list yet, check back soon</p>}
         </section>
 
-        {peek && <Floaters names={["grin", "unicorn", "tongue"]} />}
+        {peek && <StickerBand small stickers={[["grin", 6, -15, -0.4], ["unicorn", 8.5, 7, 0.2], ["tongue", 5, 12, 0.6]]} />}
 
         <nav aria-label="Other lists" className="theme-card mx-auto mt-8 max-w-2xl p-6 text-center">
           <h2 className="font-hand text-3xl">or feel something else</h2>
@@ -89,14 +86,8 @@ export default async function ListPage({ params }: PageProps<"/moods/[mood]">) {
             ))}
           </ul>
         </nav>
-        {peek && (
-          <label className="hold button mx-auto mt-6">
-            <input type="checkbox" className="sr-only" />
-            <span />
-          </label>
-        )}
+        {peek && <StickerBand small stickers={[["happy", 6, 9, 0.2], ["blush", 5.5, -11, -0.4], ["sob", 4.5, 6, 0.5], ["hmm", 5, -7, -0.2]]} />}
       </div>
-      {peek && <Image src={peekBottom} alt="Doodled faces crowding round and laughing" sizes="(min-width: 768px) 608px, 100vw" className="peek peek-bottom" />}
     </div>
   );
 }

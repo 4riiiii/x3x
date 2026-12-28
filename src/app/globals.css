@@ -137,52 +137,19 @@ body:has(.has-video) .ticker { position: static; }
 @keyframes dive-gone { 85% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
 @keyframes dive-after { 0%, 84% { opacity: 0; visibility: hidden; } 100% { opacity: 1; visibility: visible; } }
 
-/* a ring of faces leaning in */
+/* black, with white stickers slapped on it */
 .theme-make-me-laugh { --card: #000; --card-ink: #f1ede8; background: #000; overflow: hidden; }
 .theme-make-me-laugh .theme-card { box-shadow: none; }
-.peek { display: block; height: auto; width: calc(100% + 2rem); max-width: none; margin-inline: -1rem; }
-.peek-top { margin-top: -2.5rem; }
-.peek-bottom { margin-bottom: -2.5rem; }
-@media (min-width: 768px) {
-  .peek { width: 38rem; margin-inline: auto; }
-  .theme-make-me-laugh header { padding-block: 0; }
-  .theme-make-me-laugh header h1 { font-size: 5rem; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .peek-top { animation: peek-down 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .peek-bottom { animation: peek-up 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both; }
-}
-@keyframes peek-down { from { transform: translateY(-100%); } }
-@keyframes peek-up { from { transform: translateY(100%); } }
-
-/* characters drifting about */
-.floaters-band { display: flex; justify-content: space-around; align-items: center; gap: 0.5rem; padding: 1.5rem 0; }
-.floaters-side { display: none; }
-.floater { width: 4.75rem; height: auto; pointer-events: none; }
-.floater-big { width: 7rem; }
+.sticker { height: auto; pointer-events: none; }
+.sticker-band { display: flex; justify-content: center; align-items: center; padding: 1.25rem 0; }
+.sticker-band .sticker { margin-inline: -0.25rem; }
+.sticker-margin { display: none; }
 @media (min-width: 1024px) {
-  .floaters-band { display: none; }
+  .sticker-band-small { display: none; }
   /* The margins either side of the 42rem column. */
-  .floaters-side { position: absolute; top: 0; bottom: 0; display: flex; width: calc(50% - 23rem); flex-direction: column; justify-content: space-between; align-items: center; }
-  .floaters-left { left: 0; }
-  .floaters-right { right: 0; }
-  .floaters-side .floater:nth-child(even) { translate: 2rem; }
-  .floaters-left .floater:nth-child(even) { translate: -2rem; }
-  .floater { width: 6.5rem; }
-  .floater-big { width: 9rem; }
-}
-.hold { display: flex; width: fit-content; color: #f1ede8; }
-.hold span::after { content: "hold still"; }
-.hold:has(:checked) span::after { content: "float again"; }
-.hold:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 3px; }
-.theme:has(.hold :checked) .floater { animation-play-state: paused; }
-@media (prefers-reduced-motion: no-preference) {
-  .floater { animation: drift 7s ease-in-out infinite alternate; }
-}
-@media (prefers-reduced-motion: reduce) { .hold { display: none; } }
-@keyframes drift {
-  from { transform: translate(-8px, -14px) rotate(-8deg); }
-  to { transform: translate(8px, 14px) rotate(8deg); }
+  .sticker-margin { display: block; position: absolute; top: 0; bottom: 0; width: calc(50% - 22.5rem); }
+  .sticker-left { left: 0; }
+  .sticker-right { right: 0; }
 }
 
 /* violet into sunset */
