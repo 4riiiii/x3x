@@ -23,8 +23,9 @@ export default async function ListPage({ params }: PageProps<"/moods/[mood]">) {
   const picture = PICTURES[list.slug];
   const dive = list.slug === "freak-me-out";
   const peek = list.slug === "make-me-laugh";
+  const sky = list.slug === "cant-sleep";
   // The page waits for the fall to finish. Here the stickers stay, to be seen through the eye.
-  const after = peek ? "dive-after" : "";
+  const after = peek || sky ? "dive-after" : "";
 
   return (
     <div className={`theme theme-${list.slug} px-4 py-10`}>
@@ -35,6 +36,12 @@ export default async function ListPage({ params }: PageProps<"/moods/[mood]">) {
         </>
       )}
       {peek && <Dive into="eye" />}
+      {sky && (
+        <>
+          <div aria-hidden="true" className="sky-wall" />
+          <Dive into="sky" />
+        </>
+      )}
       <div className={dive ? "dive-after" : peek ? "relative" : ""}>
         {peek && (
           <>
@@ -44,7 +51,7 @@ export default async function ListPage({ params }: PageProps<"/moods/[mood]">) {
         )}
         {peek && <StickerBand stickers={[["shy", 5.5, -14, 0.4], ["oh", 4.5, 8, -0.5], ["yawn", 5, -5, 0.3]]} />}
         <header className={`${after} theme-card mx-auto max-w-2xl p-6 text-center`}>
-          {picture && !dive && !peek && <Image src={picture} alt="" sizes="220px" preload className="mx-auto mb-4 h-auto w-44 -rotate-2 border-8 border-[#fffdfb] shadow-lg sm:w-56" />}
+          {picture && !dive && !peek && !sky && <Image src={picture} alt="" sizes="220px" preload className="mx-auto mb-4 h-auto w-44 -rotate-2 border-8 border-[#fffdfb] shadow-lg sm:w-56" />}
           <p className="font-hand text-3xl">{list.note}</p>
           <h1 className="display mt-2 text-[clamp(3rem,14vw,7rem)]">{list.name}</h1>
           <p className="mt-3">{list.pitch}</p>

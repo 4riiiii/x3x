@@ -17,7 +17,7 @@
 /* The header's height: 44px of links, its padding and the rule under it. */
 :root { --header: 61px; }
 html, .page { scroll-behavior: smooth; }
-.page > footer { flex-shrink: 0; }
+.page > footer { flex-shrink: 0; position: relative; z-index: 1; }
 body { background: var(--color-paper); color: var(--color-ink); overflow-x: clip; }
 section[id] { scroll-margin-top: 1rem; }
 
@@ -103,13 +103,14 @@ body:has(.has-video) .ticker { position: static; }
   background-color: #fbeed0;
   background-image: repeating-linear-gradient(0deg, rgb(180 45 40 / 0.45) 0 28px, transparent 28px 56px), repeating-linear-gradient(90deg, rgb(180 45 40 / 0.45) 0 28px, transparent 28px 56px);
 }
-/* night sky with a moon */
-.theme-cant-sleep {
-  --card: #232a52; --card-ink: #f6f0dc;
-  background-color: #12162f;
-  background-image: radial-gradient(circle at calc(100% - 62px) 40px, #232a52 0 22px, transparent 23px), radial-gradient(circle at calc(100% - 50px) 48px, #f6e7a8 0 26px, transparent 27px), radial-gradient(#f6f0dc 1.2px, transparent 1.8px), radial-gradient(rgb(246 240 220 / 0.6) 0.8px, transparent 1.4px), linear-gradient(#0b0e22, #232a52);
-  background-size: auto, auto, 97px 113px, 61px 71px, auto;
-  background-position: 0 0, 0 0, 12px 20px, 40px 8px, 0 0;
+/* an engraved night sky */
+.theme-cant-sleep { --card: #0e0d0d; --card-ink: #f1ead8; position: relative; isolation: isolate; color: var(--card-ink); }
+.sky-wall { position: fixed; inset: var(--header) 0 0; z-index: -1; background: #0e0d0d url("../assets/sky.webp") center / cover; }
+/* A tall picture on a wide screen: one down each side, the right one mirrored. */
+@media (min-width: 1024px) {
+  .sky-wall { background-image: none; }
+  .sky-wall::before, .sky-wall::after { content: ""; position: absolute; inset-block: 0; left: 0; aspect-ratio: 540 / 880; background: url("../assets/sky.webp") center / cover; }
+  .sky-wall::after { left: auto; right: 0; transform: scaleX(-1); }
 }
 /* rain on a window */
 .theme-need-a-cry {
@@ -128,6 +129,8 @@ body:has(.has-video) .ticker { position: static; }
 .dive { display: flex; justify-content: center; overflow: hidden; margin: -2.5rem -1rem 2rem; padding-block: 1rem; background: #070303; }
 .dive-body { width: min(92%, 35rem, 76svh); }
 .dive-eye { background: #000; }
+.dive-sky { background: #0e0d0d; }
+.dive-sky .dive-body { width: min(100%, 37.5rem, 58svh); }
 .dive-eye .dive-body { width: min(92%, 40rem, 90svh); }
 @media (prefers-reduced-motion: no-preference) {
   .dive {
@@ -137,6 +140,8 @@ body:has(.has-video) .ticker { position: static; }
   /* The shadow keeps the screen dark around the picture while the hole stays see-through. */
   .dive-body { box-shadow: 0 0 0 100vmax #070303; transform-origin: 62% 55%; animation: dive 4.8s cubic-bezier(0.6, 0, 0.8, 0.45) forwards; }
   .dive-eye .dive-body { box-shadow: 0 0 0 100vmax #000; transform-origin: 39.7% 19.9%; animation: dive-eye 4.8s cubic-bezier(0.4, 0, 0.7, 0.6) forwards; }
+  .dive-sky { background: #0e0d0d; }
+  .dive-sky .dive-body { box-shadow: none; transform-origin: 52% 45%; animation: drift 4.8s ease-in forwards; }
   /* The page waits its turn, so nothing ever sits on top of a video player. */
   .dive-after { animation: dive-after 4.8s linear both; }
 }
@@ -148,6 +153,7 @@ body:has(.has-video) .ticker { position: static; }
   70% { transform: translate(10.3%, 30.1%) scale(12); }
   100% { transform: translate(10.3%, 30.1%) scale(75); }
 }
+@keyframes drift { from { transform: none; } to { transform: scale(1.5); } }
 @keyframes dive-gone { 85% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
 @keyframes dive-after { 0%, 84% { opacity: 0; visibility: hidden; } 100% { opacity: 1; visibility: visible; } }
 

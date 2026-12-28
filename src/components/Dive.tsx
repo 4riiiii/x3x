@@ -1,11 +1,13 @@
 import Image from "next/image";
 import huggers from "@/assets/huggers.webp";
+import sky from "@/assets/sky.webp";
 import torso from "@/assets/torso.webp";
 
-/** Each picture has a see-through hole: a torn chest, or one eye. The class sets where the fall goes. */
+/** A torn chest and one eye have see-through holes to fall into; the sky just drifts closer and fades. */
 const PICTURES = {
   chest: { src: torso, alt: "A torso pulling its own chest open onto a wall of eyes", sizes: "(min-width: 640px) 1120px, 200vw" },
   eye: { src: huggers, alt: "Three wide-eyed drawn figures hugging", sizes: "(min-width: 640px) 1280px, 200vw" },
+  sky: { src: sky, alt: "An engraved sun and crescent moon with faces, among silver stars", sizes: "(min-width: 640px) 600px, 100vw" },
 };
 
 /**
