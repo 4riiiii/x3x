@@ -93,7 +93,7 @@ body:has(.has-video) .ticker { position: static; }
 /* One background per list. Text always sits on a solid card, never on the pattern. */
 .theme { flex: 1; }
 .theme-card { background: var(--card, #fffdfb); color: var(--card-ink, var(--color-ink)); box-shadow: 0 10px 30px rgb(0 0 0 / 0.3); }
-.theme-card .button { color: var(--color-ink); }
+.theme-card .button { color: var(--card-ink, var(--color-ink)); border-color: currentColor; background: transparent; }
 /* picnic gingham */
 .theme-dinners-ready {
   background-color: #fbeed0;
@@ -113,12 +113,45 @@ body:has(.has-video) .ticker { position: static; }
   background-color: #46606f;
   background-image: repeating-linear-gradient(104deg, transparent 0 37px, rgb(225 240 250 / 0.3) 37px 39px, transparent 39px 83px), repeating-linear-gradient(104deg, transparent 0 61px, rgb(225 240 250 / 0.18) 61px 62px, transparent 62px 131px), linear-gradient(#334a59, #6c8797);
 }
-/* a red light under the door */
+/* a torn chest and a wall of eyes */
 .theme-freak-me-out {
   --card: #17090a; --card-ink: #ffd9b0;
-  background: radial-gradient(ellipse at 50% 100%, #c2440e 0%, #5a1206 35%, transparent 70%), radial-gradient(ellipse at 50% 0%, #3b0d08, #070303 75%);
-  background-color: #070303;
+  background: #070303; color: #ffd9b0;
 }
+.eye-wall { background: #7c1423 url("../assets/eyes.webp") top center / min(100%, 640px) repeat; }
+.dive-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; overflow: hidden; padding-block: 1rem; }
+.dive-body { position: relative; width: min(94%, 35rem, calc((100svh - 13rem) * 0.9)); min-width: 17rem; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .dive { height: 250svh; view-timeline: --chest block; }
+    .dive-stage { position: sticky; top: 0; height: 100svh; }
+    /* Grow around the middle of the hole, and drift that point to the middle of the screen. */
+    .dive-body {
+      transform-origin: 62% 53%;
+      animation-name: dive;
+      animation-timing-function: ease-in;
+      animation-fill-mode: both;
+      animation-timeline: --chest;
+      animation-range: contain 0% contain 100%;
+    }
+    /* The label goes before it can balloon with the zoom. */
+    .dive-label {
+      animation-name: dive-label;
+      animation-fill-mode: both;
+      animation-timeline: --chest;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+@keyframes dive-label {
+  8% { opacity: 1; visibility: visible; }
+  20%, 100% { opacity: 0; visibility: hidden; }
+}
+@keyframes dive {
+  10% { transform: none; }
+  to { transform: translate(-12%, -3%) scale(9); }
+}
+
 /* confetti */
 .theme-make-me-laugh {
   background-color: #ffd94d;
