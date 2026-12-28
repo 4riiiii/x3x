@@ -8,7 +8,7 @@ export const LISTS = [
 ] as const;
 
 export type ListSlug = (typeof LISTS)[number]["slug"];
-export type ListFilm = { url: string; title: string; channel: string };
+export type ListFilm = { url: string; title: string; channel: string; minutes: number };
 
 export const getList = (slug: string) => LISTS.find((l) => l.slug === slug);
 export const filmsInList = (slug: ListSlug): ListFilm[] => data[slug];

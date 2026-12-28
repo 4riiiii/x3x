@@ -3,10 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChestDive } from "@/components/ChestDive";
+import { Shelf } from "@/components/Shelf";
 import { StickerBand, StickerMargin } from "@/components/Stickers";
 import { filmsInList, getList, LISTS } from "@/lib/lists";
 import { PICTURES } from "@/lib/pictures";
-import { parseVideo } from "@/lib/video";
 
 export function generateStaticParams() {
   return LISTS.map((l) => ({ mood: l.slug }));
@@ -50,27 +50,7 @@ export default async function ListPage({ params }: PageProps<"/moods/[mood]">) {
         {peek && <StickerBand small stickers={[["haha", 6.5, -12, 0.3], ["party", 5, 10, -0.5], ["stars", 6, -6, 0.6], ["love", 6, 13, -0.2]]} />}
 
         <section aria-label={`${list.name} films`} className="mx-auto mt-8 max-w-2xl space-y-8">
-          {films.map((f) => {
-            const video = parseVideo(f.url);
-            return (
-              <article key={f.url} className="theme-card p-3 sm:p-5">
-                <h2 className="font-serif text-2xl">{f.title}</h2>
-                <p className="text-sm">on YouTube, from {f.channel}</p>
-                {video?.type === "youtube" && (
-                  <div className="has-video mt-3">
-                    <iframe
-                      src={`https://www.youtube-nocookie.com/embed/${video.id}`}
-                      title={f.title}
-                      allow="encrypted-media; picture-in-picture; fullscreen"
-                      referrerPolicy="strict-origin-when-cross-origin"
-                      loading="lazy"
-                      className="aspect-video min-h-[200px] w-full border-0 bg-black"
-                    />
-                  </div>
-                )}
-              </article>
-            );
-          })}
+          {films.length > 0 && <Shelf films={films} />}
           {!films.length && <p className="theme-card p-6 text-center font-hand text-3xl">nothing on this list yet, check back soon</p>}
         </section>
 

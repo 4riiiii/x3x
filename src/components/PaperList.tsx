@@ -12,7 +12,8 @@ export function PaperList({ slug, name, tilt = "" }: { slug: ListSlug; name: str
       <span className="absolute inset-x-0 top-[23%] bottom-[6%] flex flex-col pr-[7%] pl-[17%]">
         <span className="font-hand text-[13cqw] leading-none font-bold">{name.toLowerCase()}</span>
         <span className="mt-[5cqw] flex flex-col gap-[3cqw] font-hand text-[9cqw] leading-tight">
-          {films.length ? films.map((f, i) => <span key={f.url}>{i + 1}. {f.title}</span>) : <span>nothing written yet</span>}
+          {films.length ? films.slice(0, 3).map((f, i) => <span key={f.url}>{i + 1}. {f.title}</span>) : <span>nothing written yet</span>}
+          {films.length > 3 && <span>+ {films.length - 3} more</span>}
         </span>
         <span className="mt-auto self-end text-[max(5cqw,0.7rem)] font-bold underline">open list</span>
       </span>

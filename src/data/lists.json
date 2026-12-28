@@ -1,8 +1,43 @@
 {
-  "dinners-ready": [{ "url": "https://youtu.be/Q4M0ciCeNOE", "title": "If Only They Knew", "channel": "rose tuionetoa" }],
-  "cant-sleep": [{ "url": "https://www.youtube.com/watch?v=-Qn9g1wvsgM", "title": "Signs", "channel": "WorldMusic" }],
-  "need-a-cry": [{ "url": "https://youtu.be/JnXOE6FFoWA", "title": "COPE", "channel": "Anthony Sutcliffe" }],
-  "freak-me-out": [{ "url": "https://youtu.be/kaUiMU5MjCA", "title": "The Sequence", "channel": "RED END" }],
-  "make-me-laugh": [{ "url": "https://youtu.be/BjA995dP_60", "title": "Meatball", "channel": "Alexandra Robinson" }],
-  "sapphic": []
+  "dinners-ready": [
+    { "url": "https://youtu.be/Q4M0ciCeNOE", "title": "If Only They Knew", "channel": "rose tuionetoa", "minutes": 10 },
+    { "url": "https://youtu.be/Vk1_PutEGf8", "title": "Eclair", "channel": "Omeleto", "minutes": 13 },
+    { "url": "https://youtu.be/gKiFXz1kbO0", "title": "Guts", "channel": "Omeleto", "minutes": 11 },
+    { "url": "https://youtu.be/CV8Tdfjr5cs", "title": "4 Minutes Before Forever", "channel": "Omeleto", "minutes": 14 }
+  ],
+  "cant-sleep": [
+    { "url": "https://www.youtube.com/watch?v=-Qn9g1wvsgM", "title": "Signs", "channel": "WorldMusic", "minutes": 13 },
+    { "url": "https://youtu.be/C8DsvN1lh60", "title": "The Quiet", "channel": "DUST", "minutes": 10 },
+    { "url": "https://youtu.be/rIQf_QiYeYU", "title": "Holding Out", "channel": "DUST", "minutes": 15 },
+    { "url": "https://youtu.be/kgXxbD36Sm0", "title": "A Mind Cannot Touch", "channel": "DUST", "minutes": 15 },
+    { "url": "https://youtu.be/CdpzThnHUa8", "title": "EI: Emotional Intelligence", "channel": "DUST", "minutes": 8 }
+  ],
+  "need-a-cry": [
+    { "url": "https://youtu.be/JnXOE6FFoWA", "title": "COPE", "channel": "Anthony Sutcliffe", "minutes": 7 },
+    { "url": "https://youtu.be/tOoeU0stgAE", "title": "Where Have You Been", "channel": "Omeleto", "minutes": 9 },
+    { "url": "https://youtu.be/mhxHGHzoe6g", "title": "Adoption", "channel": "K10 Films", "minutes": 19 },
+    { "url": "https://youtu.be/MACi4TJMVYs", "title": "The Maid", "channel": "Content Ka Keeda", "minutes": 11 },
+    { "url": "https://youtu.be/efGqe1j3RNk", "title": "WiNDUP", "channel": "Unity", "minutes": 10 }
+  ],
+  "freak-me-out": [
+    { "url": "https://youtu.be/kaUiMU5MjCA", "title": "The Sequence", "channel": "RED END", "minutes": 15 },
+    { "url": "https://youtu.be/zk-eY5S1Nck", "title": "The Smiling Man", "channel": "ALTER", "minutes": 6 },
+    { "url": "https://youtu.be/TEmwbgcWrpw", "title": "Pleasant Inn", "channel": "ALTER", "minutes": 7 },
+    { "url": "https://youtu.be/EhaFs44OyUI", "title": "A Good Death", "channel": "ALTER", "minutes": 11 },
+    { "url": "https://youtu.be/FUQhNGEu2KA", "title": "Lights Out", "channel": "ponysmasher", "minutes": 3 }
+  ],
+  "make-me-laugh": [
+    { "url": "https://youtu.be/BjA995dP_60", "title": "Meatball", "channel": "Alexandra Robinson", "minutes": 12 },
+    { "url": "https://youtu.be/O9LLiJDZNU0", "title": "Quiet Life", "channel": "BBC", "minutes": 11 },
+    { "url": "https://youtu.be/FvYXV24RcK0", "title": "You're Welcome", "channel": "Sina Tadayon", "minutes": 16 },
+    { "url": "https://youtu.be/7KzYAppe4bc", "title": "Pandemic Spy", "channel": "Short Frame", "minutes": 8 },
+    { "url": "https://youtu.be/IMxlLsfv_9U", "title": "Just Be Awesome", "channel": "Short Frame", "minutes": 14 }
+  ],
+  "sapphic": [
+    { "url": "https://youtu.be/4epUWjNMYyc", "title": "The Letter", "channel": "Rocket Badger Productions", "minutes": 7 },
+    { "url": "https://youtu.be/tAuGigtWjUA", "title": "Rose-Colored Girl", "channel": "OML", "minutes": 6 },
+    { "url": "https://youtu.be/7C3W4eJyWG8", "title": "Fishbowl", "channel": "genewangfilm", "minutes": 15 },
+    { "url": "https://youtu.be/BazRPUVeV1Y", "title": "Loving Silence", "channel": "Nick Perlman", "minutes": 15 },
+    { "url": "https://youtu.be/zUsxTxcOXSk", "title": "LoverGirl", "channel": "Shawna K", "minutes": 16 }
+  ]
 }
