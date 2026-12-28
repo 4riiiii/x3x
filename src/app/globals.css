@@ -94,6 +94,7 @@ body:has(.has-video) .ticker { position: static; }
 .theme { flex: 1; }
 .theme-card { background: var(--card, #fffdfb); color: var(--card-ink, var(--color-ink)); box-shadow: 0 10px 30px rgb(0 0 0 / 0.3); }
 .theme-card .button { color: var(--card-ink, var(--color-ink)); border-color: currentColor; background: transparent; }
+.theme-card .button:hover { background: var(--card-ink, var(--color-ink)); color: var(--card, #fff); }
 /* picnic gingham */
 .theme-dinners-ready {
   background-color: #fbeed0;
