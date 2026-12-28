@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Archivo, Bodoni_Moda, Caveat } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Page } from "@/components/Page";
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <footer className="paper-wine px-4 pb-24 pt-10 text-center">
             <p className="font-hand text-3xl">thank you for watching</p>
             <p className="mt-2 text-sm">{SITE_NAME} is free to watch. No account needed.</p>
+            <p className="mt-2"><Link href="/privacy" className="inline-flex min-h-11 items-center text-sm underline">privacy</Link></p>
           </footer>
           <Ticker />
         </Page>

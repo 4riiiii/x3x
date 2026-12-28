@@ -5,6 +5,7 @@ const LINKS = [
   { href: "/#moods", label: "moods" },
   { href: "/#drop", label: "the drop" },
   { href: "/#leaderboard", label: "picks" },
+  { href: "/login", label: "sign in" },
 ];
 
 export function Header() {
@@ -18,7 +19,7 @@ export function Header() {
           <ul className="flex">
             {LINKS.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="flex min-h-11 min-w-11 items-center justify-center px-2.5 text-sm font-semibold underline-offset-8 hover:underline sm:px-4">
+                <Link href={l.href} className="flex min-h-11 min-w-11 items-center justify-center whitespace-nowrap px-2 text-sm font-semibold underline-offset-8 hover:underline sm:px-4">
                   {l.label}
                 </Link>
               </li>
