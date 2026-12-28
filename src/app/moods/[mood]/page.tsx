@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChestDive } from "@/components/ChestDive";
+import { Dive } from "@/components/Dive";
 import { Shelf } from "@/components/Shelf";
 import { StickerBand, StickerMargin } from "@/components/Stickers";
 import { filmsInList, getList, LISTS } from "@/lib/lists";
@@ -23,15 +23,18 @@ export default async function ListPage({ params }: PageProps<"/moods/[mood]">) {
   const picture = PICTURES[list.slug];
   const dive = list.slug === "freak-me-out";
   const peek = list.slug === "make-me-laugh";
+  // The page waits for the fall to finish. Here the stickers stay, to be seen through the eye.
+  const after = peek ? "dive-after" : "";
 
   return (
     <div className={`theme theme-${list.slug} px-4 py-10`}>
       {dive && (
         <>
           <div aria-hidden="true" className="eye-wall" />
-          <ChestDive />
+          <Dive into="chest" />
         </>
       )}
+      {peek && <Dive into="eye" />}
       <div className={dive ? "dive-after" : peek ? "relative" : ""}>
         {peek && (
           <>
@@ -40,7 +43,7 @@ export default async function ListPage({ params }: PageProps<"/moods/[mood]">) {
           </>
         )}
         {peek && <StickerBand stickers={[["shy", 5.5, -14, 0.4], ["oh", 4.5, 8, -0.5], ["yawn", 5, -5, 0.3]]} />}
-        <header className="theme-card mx-auto max-w-2xl p-6 text-center">
+        <header className={`${after} theme-card mx-auto max-w-2xl p-6 text-center`}>
           {picture && !dive && !peek && <Image src={picture} alt="" sizes="220px" preload className="mx-auto mb-4 h-auto w-44 -rotate-2 border-8 border-[#fffdfb] shadow-lg sm:w-56" />}
           <p className="font-hand text-3xl">{list.note}</p>
           <h1 className="display mt-2 text-[clamp(3rem,14vw,7rem)]">{list.name}</h1>
@@ -49,14 +52,14 @@ export default async function ListPage({ params }: PageProps<"/moods/[mood]">) {
 
         {peek && <StickerBand small stickers={[["haha", 6.5, -12, 0.3], ["party", 5, 10, -0.5], ["stars", 6, -6, 0.6], ["love", 6, 13, -0.2]]} />}
 
-        <section aria-label={`${list.name} films`} className="mx-auto mt-8 max-w-2xl space-y-8">
+        <section aria-label={`${list.name} films`} className={`${after} mx-auto mt-8 max-w-2xl space-y-8`}>
           {films.length > 0 && <Shelf films={films} />}
           {!films.length && <p className="theme-card p-6 text-center font-hand text-3xl">nothing on this list yet, check back soon</p>}
         </section>
 
         {peek && <StickerBand small stickers={[["grin", 6, -15, -0.4], ["unicorn", 8.5, 7, 0.2], ["tongue", 5, 12, 0.6]]} />}
 
-        <nav aria-label="Other lists" className="theme-card mx-auto mt-8 max-w-2xl p-6 text-center">
+        <nav aria-label="Other lists" className={`${after} theme-card mx-auto mt-8 max-w-2xl p-6 text-center`}>
           <h2 className="font-hand text-3xl">or feel something else</h2>
           <ul className="mt-4 flex flex-wrap justify-center gap-3">
             {LISTS.filter((l) => l.slug !== list.slug).map((l) => (

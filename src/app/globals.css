@@ -127,6 +127,8 @@ body:has(.has-video) .ticker { position: static; }
 .theme-freak-me-out { position: relative; isolation: isolate; background: transparent; }
 .dive { display: flex; justify-content: center; overflow: hidden; margin: -2.5rem -1rem 2rem; padding-block: 1rem; background: #070303; }
 .dive-body { width: min(92%, 35rem, 76svh); }
+.dive-eye { background: #000; }
+.dive-eye .dive-body { width: min(92%, 40rem, 90svh); }
 @media (prefers-reduced-motion: no-preference) {
   .dive {
     position: fixed; inset: var(--header) 0 0; z-index: 100; align-items: center; margin: 0; background: none; pointer-events: none;
@@ -134,10 +136,18 @@ body:has(.has-video) .ticker { position: static; }
   }
   /* The shadow keeps the screen dark around the picture while the hole stays see-through. */
   .dive-body { box-shadow: 0 0 0 100vmax #070303; transform-origin: 62% 55%; animation: dive 4.8s cubic-bezier(0.6, 0, 0.8, 0.45) forwards; }
+  .dive-eye .dive-body { box-shadow: 0 0 0 100vmax #000; transform-origin: 39.7% 19.9%; animation: dive-eye 4.8s cubic-bezier(0.4, 0, 0.7, 0.6) forwards; }
   /* The page waits its turn, so nothing ever sits on top of a video player. */
   .dive-after { animation: dive-after 4.8s linear both; }
 }
 @keyframes dive { 0%, 20% { transform: none; } 100% { transform: translate(-12%, -5%) scale(16); } }
+/* An eye is far smaller than a chest, so it has much further to grow: in steps, to feel steady. */
+@keyframes dive-eye {
+  0%, 18% { transform: none; }
+  45% { transform: translate(5%, 15%) scale(3); }
+  70% { transform: translate(10.3%, 30.1%) scale(12); }
+  100% { transform: translate(10.3%, 30.1%) scale(75); }
+}
 @keyframes dive-gone { 85% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
 @keyframes dive-after { 0%, 84% { opacity: 0; visibility: hidden; } 100% { opacity: 1; visibility: visible; } }
 
