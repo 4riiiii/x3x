@@ -6,10 +6,10 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type Poin
 import computer from "@/assets/computer.webp";
 import type { Video } from "@/lib/video";
 
-export type DeskItem = { slug: string; name: string; note: string; video: Video | null; picture?: StaticImageData };
+export type DeskItem = { slug: string; name: string; note: string; film?: string; video: Video | null; picture?: StaticImageData };
 
 /** Where each waiting video floats on wide screens. On small ones they sit in a row underneath. */
-const SPOTS = ["lg:left-0 lg:top-6", "lg:left-6 lg:top-[19rem]", "lg:right-8 lg:top-0", "lg:right-0 lg:top-[15rem]", "lg:right-4 lg:top-[30rem]"];
+const SPOTS = ["lg:left-0 lg:top-6", "lg:left-6 lg:top-[19rem]", "lg:right-8 lg:top-0", "lg:right-0 lg:top-[15rem]", "lg:right-4 lg:top-[30rem]", "lg:left-2 lg:top-[31rem]"];
 const SWIPE = 40;
 
 export function Desk({ items }: { items: DeskItem[] }) {
@@ -92,7 +92,7 @@ export function Desk({ items }: { items: DeskItem[] }) {
   };
 
   return (
-    <div ref={stage} role="group" aria-label="Videos by mood" tabIndex={0} onKeyDown={key} onPointerDown={down} onPointerUp={up} onPointerCancel={() => (start.current = null)} className="relative mt-6 touch-pan-y overflow-x-clip select-none">
+    <div ref={stage} role="group" aria-label="Top picks by section" tabIndex={0} onKeyDown={key} onPointerDown={down} onPointerUp={up} onPointerCancel={() => (start.current = null)} className="relative mt-6 touch-pan-y overflow-x-clip select-none">
       {/* With a video in it, the computer grows until the screen clears YouTube's 200px minimum. */}
       <div className={`relative left-1/2 -translate-x-1/2 ${item.video ? "has-video w-[max(100%,35rem)]" : "w-full"} max-w-[46rem]`}>
         <Image src={computer} alt="A beige nineties desktop computer" sizes="(min-width: 768px) 736px, 100vw" draggable={false} className="block h-auto w-full" />
@@ -100,7 +100,7 @@ export function Desk({ items }: { items: DeskItem[] }) {
           {!flying && item.video?.type === "youtube" && (
             <iframe
               src={`https://www.youtube-nocookie.com/embed/${item.video.id}`}
-              title={`${item.name} video`}
+              title={item.film ?? `${item.name} video`}
               referrerPolicy="strict-origin-when-cross-origin"
               allow="encrypted-media; picture-in-picture; fullscreen"
               allowFullScreen
@@ -162,7 +162,7 @@ export function Desk({ items }: { items: DeskItem[] }) {
         <button type="button" aria-label="Previous video" onClick={() => show(index - 1)} className="button !px-0 w-11">←</button>
         <Link data-screen-link href={`/moods/${item.slug}`} className="group block min-h-11 min-w-44" aria-live="polite">
           <span data-caption className="block font-serif text-3xl leading-tight underline">{item.name}</span>
-          <span className="block text-sm">see all of this mood</span>
+          <span className="block text-sm">{item.film ? `now: ${item.film} · ` : ""}see the whole list</span>
         </Link>
         <button type="button" aria-label="Next video" onClick={() => show(index + 1)} className="button !px-0 w-11">→</button>
       </div>

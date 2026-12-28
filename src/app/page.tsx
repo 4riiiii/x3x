@@ -1,24 +1,20 @@
 import Image from "next/image";
-import Link from "next/link";
 import silverStar from "@/assets/silver-star.webp";
 import { filmsInList, LISTS } from "@/lib/lists";
 import { PICTURES } from "@/lib/pictures";
-import { Poster } from "@/components/art";
-import { Barcode, Star, Tape } from "@/components/bits";
+import { Star } from "@/components/bits";
 import { Countdown } from "@/components/Countdown";
 import { CutOutNote } from "@/components/CutOutNote";
 import { PaperList } from "@/components/PaperList";
 import { SurpriseMe } from "@/components/SurpriseMe";
 import { Desk } from "@/components/Desk";
 import { parseVideo } from "@/lib/video";
-import { FILMS, getMood, MOODS } from "@/lib/films";
+import { FILMS } from "@/lib/films";
 import { SITE_NAME } from "@/lib/site";
 import kitten from "@/assets/kitten.webp";
 import sequinStar from "@/assets/sequin-star.webp";
 import handset from "@/assets/handset.webp";
 
-// Stage 1 stand-ins; drops and picks come from the database later.
-const PICKS = [4, 0, 9, 6, 2, 8, 5, 1, 7, 3].map((i) => FILMS[i]);
 const TILTS = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2", "-rotate-1"];
 
 export default function Home() {
@@ -72,11 +68,18 @@ export default function Home() {
         <section id="moods" aria-labelledby="moods-h" className="panel px-4 py-10">
           <div className="mx-auto max-w-6xl">
             <h2 id="moods-h">
-              <span className="label text-xl">pick a</span>
+              <span className="label text-xl">our top picks, pick a</span>
               <span className="display block text-6xl sm:text-8xl">Feeling</span>
             </h2>
+            <p className="mt-2 font-serif text-xl italic">the best of each section, chosen by us</p>
             <div aria-hidden="true" className="mt-4 h-px bg-paper/60" />
-            <Desk items={MOODS.map((m) => ({ slug: m.slug, name: m.name, note: m.note, video: parseVideo(filmsInList(m.slug)[0]?.url ?? ""), picture: PICTURES[m.slug] }))} />
+            {/* The first film in each list is its top pick. */}
+            <Desk
+              items={LISTS.map((l) => {
+                const top = filmsInList(l.slug)[0];
+                return { slug: l.slug, name: l.name, note: l.note, film: top?.title, video: parseVideo(top?.url ?? ""), picture: PICTURES[l.slug] };
+              })}
+            />
           </div>
         </section>
 
@@ -104,33 +107,6 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
-
-        <section id="leaderboard" aria-labelledby="board-h" className="panel px-4 py-10">
-          <div className="relative mx-auto max-w-3xl">
-            <Tape className="-top-2 right-4 rotate-6" />
-            <Star pattern="zebra" className="absolute right-2 top-8 size-14 rotate-12 sm:size-20" />
-            <h2 id="board-h">
-              <span className="label text-xl">our picks</span>
-              <span className="display block text-5xl sm:text-7xl">This week</span>
-            </h2>
-            <p className="mt-3 max-w-lg text-sm">Hand-picked by us. Not a popularity chart: the viewer top 10 appears once enough films have been watched here.</p>
-            <ol className="mt-6 border-t border-paper">
-              {PICKS.map((f, i) => (
-                <li key={f.id} className="border-b border-paper/40">
-                  <Link href={`/films/${f.slug}`} className="group flex min-h-20 items-center gap-3 py-2">
-                    <span className="w-10 shrink-0 text-center font-serif text-3xl italic text-blush">{i + 1}</span>
-                    <Poster film={f} className="aspect-[4/3] w-20 shrink-0" />
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-serif text-lg leading-tight group-hover:underline">{f.title}</span>
-                      <span className="block text-xs">{getMood(f.mood)?.name.toLowerCase()} · {f.runtimeMinutes} min</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-            <div className="mt-6 text-center"><Barcode code="picks" /></div>
           </div>
         </section>
       </div>
