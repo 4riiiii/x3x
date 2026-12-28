@@ -25,4 +25,4 @@ npm run dev
 
 ## Videos on the computer
 
-In `src/data/mood-videos.json`, paste a YouTube link next to a mood, or put your own `.mp4` in `public/videos/` and write `/videos/name.mp4`. An empty value leaves the screen saying there's no video yet.
+In `src/data/lists.json`, add a film to a list with its YouTube link, title and channel. The first film in a mood plays on the computer. You can also put your own `.mp4` in `public/videos/` and write `/videos/name.mp4`. An empty value leaves the screen saying there's no video yet.

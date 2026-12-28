@@ -89,3 +89,47 @@ body:has(.has-video) .ticker { position: static; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* One background per list. Text always sits on a solid card, never on the pattern. */
+.theme { flex: 1; }
+.theme-card { background: var(--card, #fffdfb); color: var(--card-ink, var(--color-ink)); box-shadow: 0 10px 30px rgb(0 0 0 / 0.3); }
+.theme-card .button { color: var(--color-ink); }
+/* picnic gingham */
+.theme-dinners-ready {
+  background-color: #fbeed0;
+  background-image: repeating-linear-gradient(0deg, rgb(180 45 40 / 0.45) 0 28px, transparent 28px 56px), repeating-linear-gradient(90deg, rgb(180 45 40 / 0.45) 0 28px, transparent 28px 56px);
+}
+/* night sky with a moon */
+.theme-cant-sleep {
+  --card: #232a52; --card-ink: #f6f0dc;
+  background-color: #12162f;
+  background-image: radial-gradient(circle at calc(100% - 62px) 40px, #232a52 0 22px, transparent 23px), radial-gradient(circle at calc(100% - 50px) 48px, #f6e7a8 0 26px, transparent 27px), radial-gradient(#f6f0dc 1.2px, transparent 1.8px), radial-gradient(rgb(246 240 220 / 0.6) 0.8px, transparent 1.4px), linear-gradient(#0b0e22, #232a52);
+  background-size: auto, auto, 97px 113px, 61px 71px, auto;
+  background-position: 0 0, 0 0, 12px 20px, 40px 8px, 0 0;
+}
+/* rain on a window */
+.theme-need-a-cry {
+  --card: #e8eef2; --card-ink: #16242e;
+  background-color: #46606f;
+  background-image: repeating-linear-gradient(104deg, transparent 0 37px, rgb(225 240 250 / 0.3) 37px 39px, transparent 39px 83px), repeating-linear-gradient(104deg, transparent 0 61px, rgb(225 240 250 / 0.18) 61px 62px, transparent 62px 131px), linear-gradient(#334a59, #6c8797);
+}
+/* a red light under the door */
+.theme-freak-me-out {
+  --card: #17090a; --card-ink: #ffd9b0;
+  background: radial-gradient(ellipse at 50% 100%, #c2440e 0%, #5a1206 35%, transparent 70%), radial-gradient(ellipse at 50% 0%, #3b0d08, #070303 75%);
+  background-color: #070303;
+}
+/* confetti */
+.theme-make-me-laugh {
+  background-color: #ffd94d;
+  background-image: radial-gradient(#e0558a 7px, transparent 8px), radial-gradient(#3b8fd0 5px, transparent 6px), radial-gradient(#fffdfb 4px, transparent 5px);
+  background-size: 110px 130px, 90px 100px, 70px 75px;
+  background-position: 0 0, 45px 55px, 20px 40px;
+}
+/* violet into sunset */
+.theme-sapphic {
+  --card: #fff4f7; --card-ink: #46153f;
+  background-color: #7d3c8c;
+  background-image: radial-gradient(rgb(255 255 255 / 0.35) 2px, transparent 3px), linear-gradient(#5b2a78, #a4508b 40%, #e57a8d 70%, #ffb07c);
+  background-size: 46px 46px, auto;
+}

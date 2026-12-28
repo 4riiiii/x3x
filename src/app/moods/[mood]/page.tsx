@@ -1,53 +1,69 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Star, Torn } from "@/components/bits";
-import { FilmCard } from "@/components/FilmCard";
-import { filmsInMood, getMood, MOODS } from "@/lib/films";
+import { filmsInList, getList, LISTS } from "@/lib/lists";
+import { PICTURES } from "@/lib/pictures";
+import { parseVideo } from "@/lib/video";
 
 export function generateStaticParams() {
-  return MOODS.map((m) => ({ mood: m.slug }));
+  return LISTS.map((l) => ({ mood: l.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/moods/[mood]">): Promise<Metadata> {
-  return { title: getMood((await params).mood)?.name };
+  return { title: getList((await params).mood)?.name };
 }
 
-export default async function MoodPage({ params }: PageProps<"/moods/[mood]">) {
-  const mood = getMood((await params).mood);
-  if (!mood) notFound();
-  const films = filmsInMood(mood.slug);
+export default async function ListPage({ params }: PageProps<"/moods/[mood]">) {
+  const list = getList((await params).mood);
+  if (!list) notFound();
+  const films = filmsInList(list.slug);
+  const picture = PICTURES[list.slug];
 
   return (
-    <>
-      <section className="paper-rose px-4 pb-10 pt-10 text-center">
-        <div className="relative mx-auto max-w-4xl">
-          <p className="font-hand text-3xl">{mood.note}</p>
-          <h1 className="display mt-2 text-[clamp(3.5rem,17vw,9rem)]">{mood.name}</h1>
-          <p className="mt-4"><span className="label">{mood.pitch}</span></p>
-          <p className="mt-4 text-sm">{films.length} films on the shelf</p>
-          <Star className="absolute -top-4 right-2 size-10 rotate-12 sm:size-20" />
-        </div>
+    <div className={`theme theme-${list.slug} px-4 py-10`}>
+      <header className="theme-card mx-auto max-w-2xl p-6 text-center">
+        {picture && <Image src={picture} alt="" sizes="220px" preload className="mx-auto mb-4 h-auto w-44 -rotate-2 border-8 border-[#fffdfb] shadow-lg sm:w-56" />}
+        <p className="font-hand text-3xl">{list.note}</p>
+        <h1 className="display mt-2 text-[clamp(3rem,14vw,7rem)]">{list.name}</h1>
+        <p className="mt-3">{list.pitch}</p>
+      </header>
+
+      <section aria-label={`${list.name} films`} className="mx-auto mt-8 max-w-2xl space-y-8">
+        {films.map((f) => {
+          const video = parseVideo(f.url);
+          return (
+            <article key={f.url} className="theme-card p-3 sm:p-5">
+              <h2 className="font-serif text-2xl">{f.title}</h2>
+              <p className="text-sm">on YouTube, from {f.channel}</p>
+              {video?.type === "youtube" && (
+                <div className="has-video mt-3">
+                  <iframe
+                    src={`https://www.youtube-nocookie.com/embed/${video.id}`}
+                    title={f.title}
+                    allow="encrypted-media; picture-in-picture; fullscreen"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    loading="lazy"
+                    className="aspect-video min-h-[200px] w-full border-0 bg-black"
+                  />
+                </div>
+              )}
+            </article>
+          );
+        })}
+        {!films.length && <p className="theme-card p-6 text-center font-hand text-3xl">nothing on this list yet, check back soon</p>}
       </section>
-      <Torn color="paper-rose text-paper" />
-      <section aria-label={`${mood.name} films`} className="paper-cream px-4 py-10">
-        <ul className="mx-auto grid max-w-3xl gap-10 sm:grid-cols-2">
-          {films.map((f, i) => (
-            <li key={f.id}><FilmCard film={f} tilt={i % 2 ? "rotate-1" : "-rotate-1"} /></li>
-          ))}
-        </ul>
-      </section>
-      <Torn color="bg-paper text-blush" />
-      <nav aria-label="Other moods" className="paper-blush px-4 py-10 text-center">
+
+      <nav aria-label="Other lists" className="theme-card mx-auto mt-8 max-w-2xl p-6 text-center">
         <h2 className="font-hand text-3xl">or feel something else</h2>
         <ul className="mt-4 flex flex-wrap justify-center gap-3">
-          {MOODS.filter((m) => m.slug !== mood.slug).map((m) => (
-            <li key={m.slug}>
-              <Link href={`/moods/${m.slug}`} className="button">{m.name}</Link>
+          {LISTS.filter((l) => l.slug !== list.slug).map((l) => (
+            <li key={l.slug}>
+              <Link href={`/moods/${l.slug}`} className="button">{l.name}</Link>
             </li>
           ))}
         </ul>
       </nav>
-    </>
+    </div>
   );
 }

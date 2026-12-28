@@ -1,33 +1,25 @@
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
+import silverStar from "@/assets/silver-star.webp";
+import { filmsInList, LISTS } from "@/lib/lists";
+import { PICTURES } from "@/lib/pictures";
 import { Poster } from "@/components/art";
 import { Barcode, Star, Tape } from "@/components/bits";
 import { Countdown } from "@/components/Countdown";
 import { CutOutNote } from "@/components/CutOutNote";
-import { FilmCard } from "@/components/FilmCard";
+import { PaperList } from "@/components/PaperList";
 import { SurpriseMe } from "@/components/SurpriseMe";
 import { Desk } from "@/components/Desk";
-import moodVideos from "@/data/mood-videos.json";
 import { parseVideo } from "@/lib/video";
-import { FILMS, getMood, MOODS, type MoodSlug } from "@/lib/films";
+import { FILMS, getMood, MOODS } from "@/lib/films";
 import { SITE_NAME } from "@/lib/site";
 import kitten from "@/assets/kitten.webp";
 import sequinStar from "@/assets/sequin-star.webp";
 import handset from "@/assets/handset.webp";
-import dinner from "@/assets/dinner.webp";
-import horror from "@/assets/horror.webp";
-import cry from "@/assets/cry.webp";
-import laugh from "@/assets/laugh.webp";
-import sleep from "@/assets/sleep.webp";
 
 // Stage 1 stand-ins; drops and picks come from the database later.
-const DROP_THEME = "things that happen after dark";
-const DROP = [2, 4, 6, 7, 9].map((i) => FILMS[i]);
 const PICKS = [4, 0, 9, 6, 2, 8, 5, 1, 7, 3].map((i) => FILMS[i]);
 const TILTS = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2", "-rotate-1"];
-
-/** Moods whose floating card is a photo instead of a plain black one. */
-const PICTURES: Partial<Record<MoodSlug, StaticImageData>> = { "dinners-ready": dinner, "cant-sleep": sleep, "need-a-cry": cry, "freak-me-out": horror, "make-me-laugh": laugh };
 
 export default function Home() {
   return (
@@ -84,30 +76,31 @@ export default function Home() {
               <span className="display block text-6xl sm:text-8xl">Feeling</span>
             </h2>
             <div aria-hidden="true" className="mt-4 h-px bg-paper/60" />
-            <Desk items={MOODS.map((m) => ({ slug: m.slug, name: m.name, note: m.note, video: parseVideo(moodVideos[m.slug]), picture: PICTURES[m.slug] }))} />
+            <Desk items={MOODS.map((m) => ({ slug: m.slug, name: m.name, note: m.note, video: parseVideo(filmsInList(m.slug)[0]?.url ?? ""), picture: PICTURES[m.slug] }))} />
           </div>
         </section>
 
         <section id="drop" aria-labelledby="drop-h" className="panel px-4 py-10">
           <div className="mx-auto max-w-6xl">
-            <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="relative flex flex-wrap items-end justify-between gap-6">
+              <Image src={silverStar} alt="" sizes="96px" className="pointer-events-none absolute top-20 right-0 h-auto w-16 rotate-12 sm:-top-4 sm:w-24" />
               <div>
                 <p className="font-hand text-3xl">fresh every friday, 7pm dublin</p>
                 <h2 id="drop-h">
                   <span className="label text-xl">this week&apos;s</span>
                   <span className="display block text-7xl sm:text-9xl">Drop</span>
                 </h2>
-                <p className="mt-2 font-serif text-xl italic">{DROP_THEME}</p>
+                <p className="mt-2 font-serif text-xl italic">six lists, pin one down</p>
               </div>
               <div>
                 <p className="mb-2 text-sm font-bold">next drop lands in</p>
                 <Countdown />
               </div>
             </div>
-            <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-5">
-              {DROP.map((f, i) => (
-                <li key={f.id} className={i === 4 ? "col-span-2 mx-auto w-1/2 lg:col-span-1 lg:w-full" : ""}>
-                  <FilmCard film={f} tilt={TILTS[(i + 1) % 5]} />
+            <ul className="relative mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-8 lg:grid-cols-3">
+              {LISTS.map((l, i) => (
+                <li key={l.slug}>
+                  <PaperList slug={l.slug} name={l.name} tilt={TILTS[(i + 1) % 5]} />
                 </li>
               ))}
             </ul>
